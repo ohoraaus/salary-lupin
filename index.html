@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="description" content="30초 딴짓 생존 게임! 팀장님 몰래 쇼핑·웹툰·주식·멍때리기로 월급 루팡 머니를 뽑아먹는 미니게임">
+<meta property="og:title" content="💸 월급 루팡 시뮬레이터">
+<meta property="og:description" content="팀장님 몰래 딴짓하고 월급 뽑아 먹자! 30초 잔머리 생존 게임 🕶️">
+<meta property="og:type" content="website">
+<title>💸 월급 루팡 시뮬레이터</title>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HG5PGE2VM8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HG5PGE2VM8');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a1020; --ink:#f1f5f9; --muted:#94a3b8;
+  --gold:#ffd166; --mint:#3ddc97; --red:#ff4d5e; --amber:#ffc400; --blue:#38bdf8;
+  --font-title:'Jua','Noto Sans KR','Noto Sans JP','Noto Sans TC','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --font-body:'Noto Sans KR','Noto Sans JP','Noto Sans TC','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+}
+html[lang="ja"]{--font-title:'Noto Sans JP','Noto Sans KR','Malgun Gothic',sans-serif; --font-body:'Noto Sans JP','Noto Sans KR','Malgun Gothic',sans-serif;}
+html[lang^="zh"]{--font-title:'Noto Sans TC','Noto Sans KR','Malgun Gothic',sans-serif; --font-body:'Noto Sans TC','Noto Sans KR','Malgun Gothic',sans-serif;}
+html[lang="ja"] .title-block h1, html[lang^="zh"] .title-block h1,
+html[lang="ja"] .btn-primary, html[lang^="zh"] .btn-primary,
+html[lang="ja"] .btn-ghost, html[lang^="zh"] .btn-ghost,
+html[lang="ja"] .btn-lang, html[lang^="zh"] .btn-lang,
+html[lang="ja"] .grade-title, html[lang^="zh"] .grade-title,
+html[lang="ja"] .result-head h2, html[lang^="zh"] .result-head h2,
+html[lang="ja"] .hud-pill b, html[lang^="zh"] .hud-pill b,
+html[lang="ja"] .act-name, html[lang^="zh"] .act-name,
+html[lang="ja"] .act-gain, html[lang^="zh"] .act-gain,
+html[lang="ja"] .status-banner b, html[lang^="zh"] .status-banner b,
+html[lang="ja"] .step-num, html[lang^="zh"] .step-num,
+html[lang="ja"] .howto b, html[lang^="zh"] .howto b,
+html[lang="ja"] .trust-rule, html[lang^="zh"] .trust-rule,
+html[lang="ja"] .lang-opt, html[lang^="zh"] .lang-opt,
+html[lang="ja"] .lang-sheet-title, html[lang^="zh"] .lang-sheet-title,
+html[lang="ja"] .float-txt, html[lang^="zh"] .float-txt,
+html[lang="ja"] .stat b, html[lang^="zh"] .stat b,
+html[lang="ja"] .office-title-box b, html[lang^="zh"] .office-title-box b,
+html[lang="ja"] .home-btn, html[lang^="zh"] .home-btn,
+html[lang="ja"] .work-btn .work-main, html[lang^="zh"] .work-btn .work-main,
+html[lang="ja"] .title-kicker, html[lang^="zh"] .title-kicker{font-weight:800;}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{height:100%; margin:0;}
+body{
+  background:#050914 radial-gradient(1100px 600px at 50% 0%, #16213c 0%, #050914 72%);
+  font-family:var(--font-body); color:var(--ink);
+  user-select:none; -webkit-user-select:none; overscroll-behavior:none;
+}
+button{font-family:inherit;}
+#app{
+  position:relative; max-width:480px; margin:0 auto; height:100vh; height:100dvh;
+  background:linear-gradient(180deg,#111c36 0%,#0d1730 55%,#0a1226 100%);
+  overflow:hidden; box-shadow:0 0 70px rgba(0,0,0,.6);
+}
+#app::before{
+  content:''; position:absolute; inset:0; pointer-events:none; z-index:0;
+  background-image:linear-gradient(rgba(148,163,184,.05) 1px, transparent 1px),linear-gradient(90deg, rgba(148,163,184,.05) 1px, transparent 1px);
+  background-size:34px 34px;
+}
+#fx{position:absolute; inset:0; pointer-events:none; z-index:45; overflow:hidden;}
+#alarm-vignette{
+  position:absolute; inset:0; pointer-events:none; z-index:44; opacity:0;
+  transition:opacity .12s; border-radius:0;
+}
+#app[data-phase="warn"] #alarm-vignette{ opacity:1; box-shadow:inset 0 0 90px 16px rgba(255,196,0,.5); animation:warnGlow .42s infinite alternate; }
+#app[data-phase="watch"] #alarm-vignette{ opacity:1; box-shadow:inset 0 0 110px 24px rgba(255,45,85,.6); animation:watchGlow .5s infinite alternate; }
+@keyframes warnGlow{ from{opacity:.55;} to{opacity:1;} }
+@keyframes watchGlow{ from{opacity:.6;} to{opacity:1;} }
+
+.screen{
+  position:absolute; inset:0; z-index:10; display:none; flex-direction:column;
+  padding:12px 14px calc(12px + env(safe-area-inset-bottom));
+  overflow-y:auto; -webkit-overflow-scrolling:touch;
+}
+.screen.active{display:flex; animation:screenIn .26s ease-out;}
+@keyframes screenIn{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+
+/* ---------- language ---------- */
+.lang-bar{display:flex; justify-content:flex-end; margin:0 0 2px; flex:0 0 auto;}
+.btn-lang{
+  border:1.5px solid rgba(148,163,184,.4); background:rgba(255,255,255,.07); color:#e2e8f0; font-family:var(--font-title);
+  font-size:12.5px; padding:4px 10px; border-radius:999px; box-shadow:0 2px 0 rgba(0,0,0,.35);
+  cursor:pointer; line-height:1.35; white-space:nowrap;
+}
+.btn-lang:active{transform:translateY(2px); box-shadow:none;}
+.btn-lang.lang-hud{flex:0 0 auto; padding:0 8px; font-size:12px; border-radius:12px; height:34px;}
+.home-btn{
+  flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; gap:3px;
+  height:34px; padding:0 11px; border-radius:999px; border:1.5px solid rgba(148,163,184,.4); background:rgba(255,255,255,.07);
+  color:#e2e8f0; font-family:var(--font-title); font-size:12.5px; line-height:1;
+  box-shadow:0 2px 0 rgba(0,0,0,.35); cursor:pointer; white-space:nowrap;
+}
+.home-btn:active{transform:translateY(2px); box-shadow:none;}
+.lang-modal{position:absolute; inset:0; z-index:80; display:flex; align-items:center; justify-content:center; padding:18px;}
+.lang-modal[hidden]{display:none;}
+.lang-mask{position:absolute; inset:0; background:rgba(2,6,18,.72);}
+.lang-sheet{position:relative; width:100%; max-width:330px; background:#16213c; border:2px solid rgba(148,163,184,.35); border-radius:24px; padding:14px 14px 12px; box-shadow:0 14px 34px rgba(0,0,0,.55); animation:screenIn .2s ease-out;}
+.lang-sheet-title{text-align:center; font-family:var(--font-title); font-size:17px; color:#f8fafc; margin-bottom:8px;}
+.lang-opt{
+  width:100%; display:flex; align-items:center; justify-content:space-between; padding:11px 14px; margin-top:7px;
+  border-radius:16px; border:2px solid rgba(148,163,184,.28); background:rgba(255,255,255,.06); font-family:var(--font-title); font-size:17px;
+  color:#f1f5f9; cursor:pointer; box-shadow:0 2px 0 rgba(0,0,0,.3);
+}
+.lang-opt small{font-family:var(--font-body); font-size:10.5px; color:#94a3b8; font-weight:700;}
+.lang-opt.active{background:linear-gradient(180deg,#ffe08a,#ffb703); border-color:#ffd166; color:#3b2300; box-shadow:0 2px 0 #b45309;}
+.lang-opt.active small{color:#7a4a00;}
+.lang-opt.active::after{content:'✔'; margin-left:8px; color:#3b2300; font-size:14px;}
+
+/* ---------- buttons ---------- */
+.btn-primary{
+  width:100%; border:none; cursor:pointer; font-family:var(--font-title); font-size:22px; padding:15px 18px;
+  border-radius:20px; color:#3b2300; background:linear-gradient(180deg,#ffe08a,#ffb703);
+  box-shadow:0 5px 0 #b45309, 0 12px 26px rgba(255,183,3,.22);
+  transition:transform .08s, box-shadow .08s; letter-spacing:-.3px; line-height:1.25;
+}
+.btn-primary:active{transform:translateY(4px); box-shadow:0 1px 0 #b45309;}
+.btn-ghost{
+  width:100%; border:2px solid rgba(148,163,184,.35); background:rgba(255,255,255,.06); color:#e2e8f0;
+  font-family:var(--font-title); font-size:17px; padding:12px 16px; border-radius:18px; cursor:pointer;
+  box-shadow:0 4px 0 rgba(0,0,0,.32); transition:transform .08s, box-shadow .08s; line-height:1.25;
+}
+.btn-ghost:active{transform:translateY(3px); box-shadow:0 1px 0 rgba(0,0,0,.32);}
+
+/* ---------- START ---------- */
+#screen-start{padding-top:8px;}
+.start-wrap{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:13px; padding:4px 2px 8px; text-align:center;}
+.hero-emoji{
+  position:relative; width:106px; height:106px; border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #fff3bf, #ffd166 55%, #f59e0b);
+  display:flex; align-items:center; justify-content:center; font-size:54px;
+  box-shadow:0 0 0 8px rgba(255,209,102,.14), 0 12px 30px rgba(255,183,3,.35);
+  animation:heroBob 2.6s ease-in-out infinite;
+}
+.hero-emoji::before, .hero-emoji::after{ position:absolute; font-size:25px; animation:coinFloat 2.6s ease-in-out infinite; filter:drop-shadow(0 2px 4px rgba(0,0,0,.4)); }
+.hero-emoji::before{ content:'💵'; left:-36px; top:8px; animation-delay:-.7s; }
+.hero-emoji::after{ content:'🪙'; right:-34px; top:22px; animation-delay:-1.6s; }
+@keyframes heroBob{0%,100%{transform:translateY(0) rotate(-3deg);}50%{transform:translateY(-7px) rotate(3deg);}}
+@keyframes coinFloat{0%,100%{transform:translateY(0); opacity:.85;}50%{transform:translateY(-10px); opacity:1;}}
+.title-kicker{
+  display:inline-block; margin-top:2px; font-size:13px; font-weight:800; color:#a5f3d0;
+  background:rgba(61,220,151,.13); border:1.5px solid rgba(61,220,151,.45); border-radius:999px; padding:4px 13px; letter-spacing:.2px;
+}
+.title-block h1{ margin:7px 0 3px; font-family:var(--font-title); font-size:46px; line-height:1.08; color:#fff; letter-spacing:-1px; text-shadow:0 3px 0 rgba(0,0,0,.35); }
+.title-block h1 .t1{ color:#ffd166; }
+.title-block .subtitle{ margin:2px 0 0; font-size:14px; font-weight:700; color:#cbd5e1; line-height:1.45; }
+.howto{ list-style:none; margin:2px 0 0; padding:0; width:100%; display:flex; flex-direction:column; gap:8px; text-align:left; }
+.howto li{ display:flex; align-items:center; gap:10px; padding:9px 12px; border-radius:18px; background:rgba(255,255,255,.055); border:1.5px solid rgba(255,255,255,.11); }
+.step-num{ flex:0 0 auto; width:24px; height:24px; border-radius:50%; background:var(--mint); color:#052e1b; font-family:var(--font-title); font-size:14px; display:flex; align-items:center; justify-content:center; }
+.step-ico{ font-size:23px; flex:0 0 auto; line-height:1; }
+.howto b{ display:block; font-size:14.5px; color:#f8fafc; font-weight:900; line-height:1.3; }
+.howto small{ display:block; margin-top:1px; font-size:11.5px; color:#94a3b8; font-weight:700; line-height:1.35; }
+.trust-rule{ margin:1px 0 0; font-size:12.5px; font-weight:800; color:#fecdd3; background:rgba(255,77,94,.12); border:1.5px dashed rgba(255,77,94,.5); padding:6px 14px; border-radius:999px; }
+
+/* ---------- GAME ---------- */
+#screen-game.shake{animation:gameShake .32s;}
+@keyframes gameShake{0%,100%{transform:translate(0,0);} 20%{transform:translate(-5px,2px);} 40%{transform:translate(5px,-2px);} 60%{transform:translate(-3px,-1px);} 80%{transform:translate(3px,1px);}}
+.hud{ flex:0 0 auto; display:flex; flex-direction:column; gap:6px; }
+.hud-row{ display:flex; align-items:center; gap:6px; }
+.hud-spacer{ flex:1; }
+.hud-pill{
+  display:inline-flex; align-items:center; gap:4px; height:34px; padding:0 10px; border-radius:999px;
+  background:rgba(255,255,255,.07); border:1.5px solid rgba(255,255,255,.13); font-size:12.5px; font-weight:800; color:#e2e8f0; white-space:nowrap;
+}
+.hud-pill b{ font-family:var(--font-title); font-size:16px; letter-spacing:0; }
+.hud-pill.time b{ color:#7dd3fc; min-width:16px; text-align:center; }
+.hud-pill.money{ flex:1; justify-content:center; border-color:rgba(255,209,102,.4); background:rgba(255,209,102,.08); overflow:hidden; }
+.hud-pill.money b{ color:var(--gold); font-size:17px; }
+.hud-pill.trust{ letter-spacing:1px; font-size:13px; padding:0 8px; }
+.hud-pill.trust.danger{ border-color:rgba(255,77,94,.65); background:rgba(255,77,94,.16); animation:heartBeat .5s infinite alternate; }
+@keyframes heartBeat{from{transform:scale(1);} to{transform:scale(1.07);}}
+.hud-pill.combo{ border-color:rgba(255,140,0,.4); }
+.hud-pill.combo b{ color:#fdba74; }
+.hud-pill.combo.hot{ border-color:#fb923c; background:rgba(251,146,60,.2); animation:comboPulse .38s infinite alternate; }
+@keyframes comboPulse{from{transform:scale(1);} to{transform:scale(1.07);}}
+.hud-pill.bump{ animation:bump .22s; }
+@keyframes bump{0%{transform:scale(1);}40%{transform:scale(1.09);}100%{transform:scale(1);}}
+.icon-btn{ width:34px; height:34px; border-radius:12px; border:1.5px solid rgba(148,163,184,.35); background:rgba(255,255,255,.07); color:#fff; font-size:14px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:0; }
+.timebar{ height:8px; border-radius:999px; background:rgba(255,255,255,.08); overflow:hidden; }
+.timebar i{ display:block; height:100%; width:100%; border-radius:999px; background:linear-gradient(90deg,#3ddc97,#7dd3fc); transition:width .12s linear; }
+.timebar.urgent i{ background:linear-gradient(90deg,#ffb703,#ff4d5e); }
+
+.boss-stage{
+  flex:0 0 auto; margin-top:9px; padding:10px 11px 11px; border-radius:22px;
+  background:rgba(255,255,255,.055); border:2px solid rgba(255,255,255,.11);
+  display:flex; flex-direction:column; gap:8px; transition:background .15s, border-color .15s;
+}
+#app[data-phase="warn"] .boss-stage{ background:rgba(255,196,0,.13); border-color:#ffc400; }
+#app[data-phase="watch"] .boss-stage{ background:rgba(255,45,85,.15); border-color:#ff4d5e; }
+.boss-top{ display:flex; align-items:center; gap:10px; }
+.traffic{ display:flex; flex-direction:column; gap:4px; padding:5px 6px; border-radius:10px; background:#0b1220; border:2px solid #24304d; flex:0 0 auto; }
+.tl{ width:13px; height:13px; border-radius:50%; background:#24304d; transition:background .12s, box-shadow .12s; }
+#app[data-phase="away"] .tl.green{ background:#3ddc97; box-shadow:0 0 11px #3ddc97; }
+#app[data-phase="warn"] .tl.yellow{ background:#ffc400; box-shadow:0 0 12px #ffc400; animation:tdBlink .28s infinite alternate; }
+#app[data-phase="watch"] .tl.red{ background:#ff4d5e; box-shadow:0 0 13px #ff4d5e; animation:tdBlink .34s infinite alternate; }
+@keyframes tdBlink{ from{opacity:.35;} to{opacity:1;} }
+.boss-row{ display:flex; align-items:center; gap:9px; flex:1; min-width:0; }
+.boss-ava{ width:50px; height:50px; border-radius:50%; background:#fef3c7; display:flex; align-items:center; justify-content:center; font-size:28px; flex:0 0 auto; box-shadow:0 3px 0 rgba(0,0,0,.28); transition:transform .16s, background .16s; line-height:1; }
+#app[data-phase="warn"] .boss-ava{ background:#fde68a; transform:scale(1.06) rotate(-4deg); }
+#app[data-phase="watch"] .boss-ava{ background:#fecdd3; transform:scale(1.1); }
+.boss-bubble{ position:relative; flex:1; min-width:0; background:#f8fafc; color:#1e293b; border-radius:14px; padding:7px 11px; font-size:12.5px; font-weight:700; line-height:1.35; box-shadow:0 2px 0 rgba(0,0,0,.25); }
+.boss-bubble::before{ content:''; position:absolute; left:-7px; top:50%; transform:translateY(-50%); border:7px solid transparent; border-right-color:#f8fafc; border-left:0; }
+.status-banner{ display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:7px 10px; border-radius:16px; background:rgba(61,220,151,.13); border:2px solid rgba(61,220,151,.5); transition:background .15s, border-color .15s; }
+.status-banner b{ font-family:var(--font-title); font-size:19px; letter-spacing:-.3px; line-height:1.2; color:#a7f3d0; }
+.status-banner small{ font-size:11.5px; opacity:.85; font-weight:700; margin-top:2px; color:#e2e8f0; }
+#app[data-phase="warn"] .status-banner{ background:rgba(255,196,0,.15); border-color:#ffc400; }
+#app[data-phase="warn"] .status-banner b{ color:#ffe066; font-size:21px; animation:warnPulse .26s infinite alternate; }
+#app[data-phase="watch"] .status-banner{ background:rgba(255,45,85,.17); border-color:#ff4d5e; }
+#app[data-phase="watch"] .status-banner b{ color:#ff9aaa; animation:watchPulse .3s infinite alternate; }
+@keyframes warnPulse{ from{transform:scale(1); filter:brightness(1);} to{transform:scale(1.05); filter:brightness(1.3);} }
+@keyframes watchPulse{ from{transform:scale(1);} to{transform:scale(1.05);} }
+
+.act-grid{ flex:1 1 auto; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:10px; margin-top:10px; min-height:0; }
+.act{
+  position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:8px 8px;
+  border-radius:20px; border:2px solid rgba(255,255,255,.14); background:linear-gradient(180deg,#22305a,#192442); color:#f1f5f9;
+  cursor:pointer; box-shadow:0 4px 0 #0b1329; transition:transform .07s, box-shadow .07s, opacity .18s, filter .18s;
+  user-select:none; touch-action:manipulation; overflow:hidden; min-height:96px;
+}
+.act:active{ transform:translateY(3px); box-shadow:0 1px 0 #0b1329; }
+.act.pop{ animation:actPop .12s; }
+@keyframes actPop{0%{transform:scale(1);} 50%{transform:scale(.93);} 100%{transform:scale(1);}}
+.act-emoji{ font-size:32px; line-height:1; filter:drop-shadow(0 2px 4px rgba(0,0,0,.4)); }
+.act-name{ font-family:var(--font-title); font-size:17px; line-height:1.2; letter-spacing:-.2px; text-align:center; }
+.act-sub{ font-size:10.5px; color:#94a3b8; font-weight:700; line-height:1.25; text-align:center; }
+.act-gain{ margin-top:3px; font-size:11.5px; font-weight:900; color:#ffd166; background:rgba(255,209,102,.12); padding:2px 8px; border-radius:999px; border:1px solid rgba(255,209,102,.35); white-space:nowrap; }
+#app[data-mode="work"] .act{ opacity:.6; }
+#app[data-phase="watch"] .act{ opacity:.34; filter:saturate(.35); }
+#app[data-phase="watch"][data-mode="work"] .act{ opacity:.45; filter:saturate(.5); }
+
+.work-btn{
+  position:relative; flex:0 0 auto; margin-top:10px; width:100%; min-height:82px; overflow:hidden;
+  border-radius:22px; border:3px solid #38bdf8; background:linear-gradient(180deg,#0ea5e9,#0369a1); color:#fff;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:9px 12px;
+  cursor:pointer; box-shadow:0 5px 0 #075985; transition:transform .07s, box-shadow .07s, background .15s, border-color .15s;
+  touch-action:manipulation;
+}
+.work-btn .work-main{ font-family:var(--font-title); font-size:19px; line-height:1.25; position:relative; z-index:1; }
+.work-btn .work-sub{ font-size:11.5px; font-weight:700; opacity:.92; position:relative; z-index:1; line-height:1.3; }
+.work-btn:active{ transform:translateY(3px); box-shadow:0 2px 0 #075985; }
+#app[data-mode="work"] .work-btn{ border-color:#4ade80; background:linear-gradient(180deg,#16a34a,#15803d); box-shadow:0 5px 0 #14532d; color:#f0fdf4; }
+#app[data-mode="work"] .work-btn:active{ box-shadow:0 2px 0 #14532d; }
+#app[data-mode="work"] .work-btn::before{
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.09) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.09) 1px, transparent 1px);
+  background-size:24px 17px;
+}
+#app[data-phase="warn"][data-mode="slack"] .work-btn{
+  border-color:#ffe066; background:linear-gradient(180deg,#f59e0b,#b45309);
+  box-shadow:0 5px 0 #78350f, 0 0 0 5px rgba(255,196,0,.3); animation:urgentPulse .28s infinite alternate;
+}
+@keyframes urgentPulse{ from{transform:scale(1); filter:brightness(1);} to{transform:scale(1.03); filter:brightness(1.22);} }
+
+/* ---------- fx / toast ---------- */
+.float-txt{ position:absolute; transform:translate(-50%,-50%); font-family:var(--font-title); font-size:19px; font-weight:900; color:#bfdbfe; text-shadow:0 2px 0 rgba(0,0,0,.5); pointer-events:none; white-space:nowrap; z-index:50; animation:floatUp 1.05s ease-out forwards; }
+.float-txt.gold{ color:#ffd166; font-size:21px; }
+.float-txt.big{ font-size:25px; color:#ffe066; text-shadow:0 0 14px rgba(255,209,102,.75), 0 2px 0 rgba(0,0,0,.5); }
+.float-txt.bad{ font-size:26px; color:#ff8a9a; text-shadow:0 0 14px rgba(255,77,94,.7), 0 2px 0 rgba(0,0,0,.5); }
+.float-txt.info{ font-size:18px; color:#86efac; }
+@keyframes floatUp{0%{opacity:0; transform:translate(-50%,-30%) scale(.65);} 15%{opacity:1; transform:translate(-50%,-55%) scale(1.12);} 100%{opacity:0; transform:translate(-50%,-215%) scale(1);}}
+#toast{
+  position:absolute; left:50%; bottom:calc(112px + env(safe-area-inset-bottom)); transform:translate(-50%,14px);
+  background:rgba(6,11,24,.95); color:#f8fafc; border:1.5px solid rgba(255,255,255,.2); padding:9px 16px; border-radius:999px;
+  font-size:12.5px; font-weight:800; opacity:0; pointer-events:none; transition:opacity .18s, transform .18s; z-index:70; white-space:nowrap; max-width:94%; overflow:hidden; text-overflow:ellipsis;
+}
+#toast.show{ opacity:1; transform:translate(-50%,0); }
+
+/* ---------- RESULT ---------- */
+#screen-result{ padding-top:8px; gap:9px; }
+.result-head{ text-align:center; }
+.res-kicker{ display:inline-block; font-size:12.5px; font-weight:800; color:#a5f3d0; background:rgba(61,220,151,.14); border:1.5px solid rgba(61,220,151,.45); padding:4px 12px; border-radius:999px; }
+.res-kicker.fired{ color:#fecdd3; background:rgba(255,77,94,.16); border-color:rgba(255,77,94,.55); }
+.result-head h2{ margin:5px 0 0; font-family:var(--font-title); font-size:26px; color:#fff; letter-spacing:-.5px; }
+.grade-card{ text-align:center; padding:13px 16px 15px; border-radius:24px; background:linear-gradient(180deg, rgba(255,255,255,.085), rgba(255,255,255,.03)); border:2px solid rgba(255,209,102,.45); box-shadow:0 8px 24px rgba(0,0,0,.25); }
+.grade-card.fired{ border-color:rgba(255,77,94,.55); }
+.grade-emoji{ font-size:54px; line-height:1.05; filter:drop-shadow(0 4px 10px rgba(0,0,0,.35)); }
+.grade-title{ font-family:var(--font-title); font-size:30px; color:var(--gold); margin-top:2px; letter-spacing:-.5px; text-shadow:0 2px 0 rgba(0,0,0,.3); line-height:1.2; }
+.grade-card.fired .grade-title{ color:#ff8a9a; }
+.grade-desc{ margin-top:6px; font-size:13px; font-weight:700; color:#cbd5e1; line-height:1.45; }
+.office-title-box{ display:flex; flex-direction:column; align-items:center; gap:2px; padding:9px 14px; border-radius:20px; background:rgba(61,220,151,.1); border:2px dashed rgba(61,220,151,.5); text-align:center; }
+.office-title-box span{ font-size:11px; font-weight:800; color:#6ee7b7; }
+.office-title-box b{ font-family:var(--font-title); font-size:19px; color:#f0fdf4; line-height:1.3; }
+.stats{ display:flex; flex-direction:column; gap:7px; }
+.stat{ display:flex; align-items:center; justify-content:space-between; padding:9px 14px; border-radius:18px; background:rgba(255,255,255,.06); border:1.5px solid rgba(255,255,255,.1); }
+.stat span{ font-size:12px; font-weight:800; color:#94a3b8; }
+.stat b{ font-family:var(--font-title); font-size:18px; color:#f8fafc; }
+.stat.big{ flex-direction:column; gap:1px; padding:11px 14px; border-color:rgba(255,209,102,.5); background:rgba(255,209,102,.09); text-align:center; }
+.stat.big b{ font-size:35px; color:var(--gold); text-shadow:0 2px 0 rgba(0,0,0,.3); letter-spacing:-.5px; line-height:1.15; }
+.stat-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:7px; }
+.stat-row .stat{ flex-direction:column; align-items:center; justify-content:center; gap:1px; padding:8px 5px; text-align:center; min-height:62px; }
+.stat-row .stat span{ font-size:10.5px; line-height:1.2; }
+.stat-row .stat b{ font-size:16.5px; }
+.result-bottom{ display:flex; flex-direction:column; gap:9px; padding-bottom:6px; }
+.card-thumb{ width:100%; max-width:320px; margin:0 auto; border-radius:20px; border:2px solid rgba(255,255,255,.15); background:rgba(255,255,255,.04); color:#94a3b8; font-size:12.5px; font-weight:700; text-align:center; padding:26px 10px; overflow:hidden; }
+.card-thumb img{ display:block; width:100%; height:auto; border-radius:13px; }
+.result-actions{ display:flex; flex-direction:column; gap:8px; }
+
+@media (max-height:720px){
+  .title-block h1{font-size:38px;} .hero-emoji{width:88px; height:88px; font-size:44px;}
+  .howto li{padding:7px 10px;} .start-wrap{gap:10px;}
+  .act-emoji{font-size:27px;} .act-name{font-size:15.5px;} .act-sub{display:none;} .act-gain{margin-top:0;}
+  .work-btn{min-height:72px;} .status-banner b{font-size:17px;}
+}
+</style>
+</head>
+<body>
+<div id="app" data-phase="away" data-mode="slack">
+  <div id="alarm-vignette" aria-hidden="true"></div>
+
+  <!-- ================= START ================= -->
+  <section id="screen-start" class="screen active" aria-label="start">
+    <div class="lang-bar"><button type="button" class="btn-lang js-lang" aria-label="Language">🌐 한국어 ▾</button></div>
+    <div class="start-wrap">
+      <div class="hero-emoji" aria-hidden="true">💸</div>
+      <div class="title-block">
+        <div class="title-kicker" data-i18n="kicker">🕶️ 30초 잔머리 생존 게임</div>
+        <h1><span class="t1" data-i18n="title1">월급 루팡</span><br><span data-i18n="title2">시뮬레이터</span></h1>
+        <p class="subtitle" data-i18n="subtitle">팀장님 몰래 딴짓하고 월급 뽑아 먹자!</p>
+      </div>
+      <ol class="howto">
+        <li><span class="step-num">1</span><span class="step-ico">🛍️</span><div><b data-i18n="how1t">딴짓 풀가동</b><small data-i18n="how1d">쇼핑·웹툰·주식·멍때리기 탭으로 루팡 머니 벌기</small></div></li>
+        <li><span class="step-num">2</span><span class="step-ico">⚠️</span><div><b data-i18n="how2t">⚠️ 경고가 뜨면</b><small data-i18n="how2d">1초 안에 바로 「엑셀 켜기」로 전환!</small></div></li>
+        <li><span class="step-num">3</span><span class="step-ico">👀</span><div><b data-i18n="how3t">👀 감시 중엔</b><small data-i18n="how3d">엑셀 유지! 딴짓하다 걸리면 시말서 +1, 3장이면 해고!</small></div></li>
+      </ol>
+      <p class="trust-rule" data-i18n="trustRule">❤️❤️❤️ 시말서 3장 = 시말서 엔딩!</p>
+      <button id="btn-start" type="button" class="btn-primary" data-i18n="startBtn">루팡 시작하기 💸</button>
+    </div>
+  </section>
+
+  <!-- ================= GAME ================= -->
+  <section id="screen-game" class="screen" aria-label="game">
+    <div class="hud">
+      <div class="hud-row">
+        <div class="hud-pill time">⏱ <b id="hud-time">30</b><span data-i18n="secUnit">초</span></div>
+        <div class="hud-pill money" id="money-pill">💰 <b id="hud-money">0원</b></div>
+        <div class="hud-pill trust" id="trust-pill"><span id="hud-hearts">❤️❤️❤️</span></div>
+      </div>
+      <div class="hud-row">
+        <button id="btn-home" type="button" class="home-btn" data-i18n="homeBtn">🏠 처음으로</button>
+        <span class="hud-spacer"></span>
+        <div class="hud-pill combo" id="combo-pill">🔥 <b id="hud-combo">0</b><span data-i18n="comboUnit">콤보</span></div>
+        <button id="btn-lang-hud" type="button" class="btn-lang lang-hud js-lang" aria-label="Language">🌐 KO</button>
+        <button id="btn-mute" type="button" class="icon-btn" aria-label="mute">🔊</button>
+      </div>
+      <div class="timebar" id="timebar"><i id="time-fill"></i></div>
+    </div>
+
+    <div class="boss-stage" id="boss-stage">
+      <div class="boss-top">
+        <div class="traffic" aria-hidden="true"><span class="tl red"></span><span class="tl yellow"></span><span class="tl green"></span></div>
+        <div class="boss-row">
+          <div class="boss-ava" id="boss-emoji" aria-hidden="true">🚶‍♂️</div>
+          <div class="boss-bubble" id="boss-bubble">잠깐 커피 한잔하고 올게~</div>
+        </div>
+      </div>
+      <div class="status-banner" id="status-banner">
+        <b id="status-main">🟢 루팡 타임! 마음껏 딴짓하세요!</b>
+        <small id="status-sub">지금 엑셀은 꺼도 돼요 — 딴짓 풀가동!</small>
+      </div>
+    </div>
+
+    <div class="act-grid" id="act-grid">
+      <button type="button" class="act" data-act="shop">
+        <span class="act-emoji">🛍️</span>
+        <span class="act-name" data-i18n="act_shop">쇼핑몰 구경</span>
+        <span class="act-sub" data-i18n="act_shopSub">장바구니만 채워도 기분 좋아</span>
+        <span class="act-gain" data-gain="shop">+2,700~3,400원</span>
+      </button>
+      <button type="button" class="act" data-act="webtoon">
+        <span class="act-emoji">📱</span>
+        <span class="act-name" data-i18n="act_webtoon">웹툰 정주행</span>
+        <span class="act-sub" data-i18n="act_webtoonSub">다음 화가 못 참아!</span>
+        <span class="act-gain" data-gain="webtoon">+2,100~2,800원</span>
+      </button>
+      <button type="button" class="act" data-act="stock">
+        <span class="act-emoji">📈</span>
+        <span class="act-name" data-i18n="act_stock">주식창 확인</span>
+        <span class="act-sub" data-i18n="act_stockSub">오늘은 초록불이길…</span>
+        <span class="act-gain" data-gain="stock">+1,600~3,600원</span>
+      </button>
+      <button type="button" class="act" data-act="daze">
+        <span class="act-emoji">😶‍🌫️</span>
+        <span class="act-name" data-i18n="act_daze">멍때리기</span>
+        <span class="act-sub" data-i18n="act_dazeSub">아무것도 안 해도 월급은 나와</span>
+        <span class="act-gain" data-gain="daze">+1,400~1,900원</span>
+      </button>
+    </div>
+
+    <button id="btn-work" type="button" class="work-btn">
+      <span class="work-main" id="work-main">💻 열일하는 척 (엑셀 켜기)</span>
+      <span class="work-sub" id="work-sub">⚠️ 경고가 뜨면 여기를 바로 탭!</span>
+    </button>
+  </section>
+
+  <!-- ================= RESULT ================= -->
+  <section id="screen-result" class="screen" aria-label="result">
+    <div class="lang-bar"><button type="button" class="btn-lang js-lang" aria-label="Language">🌐 한국어 ▾</button></div>
+    <div class="result-head">
+      <div class="res-kicker" id="res-kicker">🔔 30초 근무 종료!</div>
+      <h2 data-i18n="resTitle">오늘의 루팡 결과서</h2>
+    </div>
+    <div class="grade-card" id="grade-card">
+      <div class="grade-emoji" id="res-grade-emoji">👑</div>
+      <div class="grade-title" id="res-grade-title"></div>
+      <div class="grade-desc" id="res-grade-desc"></div>
+    </div>
+    <div class="office-title-box">
+      <span data-i18n="officeTitleLabel">🏷️ 오늘의 사내 별명</span>
+      <b id="res-office-title"></b>
+    </div>
+    <div class="stats">
+      <div class="stat big"><span data-i18n="statMoney">오늘 뽑은 루팡 머니</span><b id="res-money">0원</b></div>
+      <div class="stat-row">
+        <div class="stat"><span data-i18n="statCombo">최고 콤보</span><b id="res-combo">🔥 0</b></div>
+        <div class="stat"><span data-i18n="statDodges">완벽 연기</span><b id="res-dodges">🎭 0</b></div>
+        <div class="stat"><span data-i18n="statCaught">시말서</span><b id="res-caught">📄 0</b></div>
+      </div>
+    </div>
+    <div class="result-bottom">
+      <div class="card-thumb" id="card-thumb">카드 만드는 중…</div>
+      <div class="result-actions">
+        <button id="btn-save" type="button" class="btn-primary" data-i18n="btnSave">📸 결과 카드 저장</button>
+        <button id="btn-share" type="button" class="btn-ghost" data-i18n="btnShare">🔗 링크 복사·공유하기</button>
+        <button id="btn-again" type="button" class="btn-ghost" data-i18n="btnAgain">🔄 다시 루팡하기</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="lang-modal" class="lang-modal" hidden>
+    <div class="lang-mask"></div>
+    <div class="lang-sheet" role="dialog" aria-modal="true" aria-label="Language">
+      <div class="lang-sheet-title" id="lang-sheet-title">🌐 언어 선택</div>
+      <button type="button" class="lang-opt" data-lang="ko"><span>🇰🇷 한국어</span><small>Korean</small></button>
+      <button type="button" class="lang-opt" data-lang="en"><span>🇺🇸 English</span><small>English</small></button>
+      <button type="button" class="lang-opt" data-lang="ja"><span>🇯🇵 日本語</span><small>Japanese</small></button>
+      <button type="button" class="lang-opt" data-lang="zh"><span>🇹🇼 繁體中文</span><small>Traditional Chinese</small></button>
+    </div>
+  </div>
+
+  <div id="fx" aria-hidden="true"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= GA ================= */
+function ga(name, params){
+  try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch(e){}
+}
+
+/* ================= constants ================= */
+var ROUND_MS = 30000;
+var START_TRUST = 3;
+var TAP_CD = 110;          // ms between money taps
+var COMBO_WINDOW = 1100;   // ms
+var MAX_MULT_STEPS = 20;   // combo multiplier caps at x2.0
+var WARN_MIN = 1000, WARN_MAX = 1300;
+var AWAY_EARLY_MIN = 2100, AWAY_EARLY_MAX = 3200;
+var AWAY_LATE_MIN = 1500, AWAY_LATE_MAX = 2400;
+var WATCH_EARLY_MIN = 1300, WATCH_EARLY_MAX = 2200;
+var WATCH_LATE_MIN = 1500, WATCH_LATE_MAX = 2300;
+var LEGEND_MIN = 300000;
+var PRO_MIN = 180000;
+
+var ACTS = {
+  shop:    { key:'shop',    min:2700, max:3400 },
+  webtoon: { key:'webtoon', min:2100, max:2800 },
+  stock:   { key:'stock',   min:1600, max:3600, jackpot:0.08 },
+  daze:    { key:'daze',    min:1400, max:1900 }
+};
+var GRADE_EMOJI = { legend:'👑', pro:'🕶️', rookie:'🐣', fired:'📄' };
+
+/* ================= i18n ================= */
+var I18N = {
+  ko: {
+    htmlLang:'ko', native:'한국어', short:'KO', docTitle:'💸 월급 루팡 시뮬레이터',
+    kicker:'🕶️ 30초 잔머리 생존 게임', title1:'월급 루팡', title2:'시뮬레이터',
+    subtitle:'팀장님 몰래 딴짓하고 월급 뽑아 먹자!',
+    how1t:'딴짓 풀가동', how1d:'쇼핑·웹툰·주식·멍때리기 탭으로 루팡 머니 벌기',
+    how2t:'⚠️ 경고가 뜨면', how2d:'1초 안에 바로 「엑셀 켜기」로 전환!',
+    how3t:'👀 감시 중엔', how3d:'엑셀 유지! 딴짓하다 걸리면 시말서 +1, 3장이면 해고!',
+    trustRule:'❤️❤️❤️ 시말서 3장 = 시말서 엔딩!',
+    startBtn:'루팡 시작하기 💸',
+    langTitle:'🌐 언어 선택',
+    homeBtn:'🏠 처음으로', secUnit:'초', comboUnit:'콤보',
+    phaseAway:'🟢 루팡 타임! 마음껏 딴짓하세요!',
+    awaySub:'지금 엑셀은 꺼도 돼요 — 딴짓 풀가동!',
+    phaseWarn:'⚠️ 팀장님 접근 중!',
+    warnSub:'지금 바로 엑셀 켜기!!',
+    phaseWatch:'👀 팀장님 감시 중! 엑셀 켜!!',
+    watchSub:'딴짓하면 시말서행!',
+    bossAway:'잠깐 커피 한잔하고 올게~',
+    bossWarn:'어… 저 자리 뭐 하는 거지?',
+    bossWatch:'음, 오늘도 열심히 하는군.',
+    bossSafe:'흠… 엑셀이네. 다행이다.',
+    workBtn:'💻 열일하는 척 (엑셀 켜기)',
+    workBtnSub:'⚠️ 경고가 뜨면 여기를 바로 탭!',
+    workBtnOn:'✅ 엑셀 열림 · 열일하는 척 중…',
+    workBtnOnSub:'안전! 팀장님이 지나갈 때까지 유지',
+    act_shop:'쇼핑몰 구경', act_shopSub:'장바구니만 채워도 기분 좋아',
+    act_webtoon:'웹툰 정주행', act_webtoonSub:'다음 화가 못 참아!',
+    act_stock:'주식창 확인', act_stockSub:'오늘은 초록불이길…',
+    act_daze:'멍때리기', act_dazeSub:'아무것도 안 해도 월급은 나와',
+    floatWork:'💻 엑셀 켜짐!', floatCaught:'💀 딱 걸렸다!', floatDodge:'🎭 완벽 연기!', floatJackpot:'상한가!',
+    toastCaught:'🚨 딱 걸렸다! 시말서 +1',
+    toastCombo:'🔥 {n}콤보! 손이 점점 빨라져요!',
+    grade_legend:{ title:'전설의 루팡', desc:'단 한 번도 안 걸리고 월급을 통째로 뽑아냈어요! 사내 전설 등극!' },
+    grade_pro:{ title:'은밀한 프로', desc:'능숙한 손놀림! 팀장님도 눈치 못 챘어요.' },
+    grade_rookie:{ title:'신입 루팡', desc:'아슬아슬하게 생존! 다음엔 더 은밀하게 노려봐요.' },
+    grade_fired:{ title:'시말서 엔딩', desc:'시말서 3장 완성… 내일부터는 엑셀만 켜야 해요 ㅠㅠ' },
+    titles:{
+      legend:['월급 루팡계의 레전드', '엑셀의 연금술사', '팀장님 몰래 부자', '사무실의 유령'],
+      pro:['은밀한 손놀림 장인', '딴짓의 프로', '눈치 백단 루팡', '모니터 각도 마스터'],
+      rookie:['관찰 대상 신입 루팡', '칼퇴만 바라보는 견습생', '들킬 듯 안 들킬 듯', '아슬아슬 생존자'],
+      fired:['시말서 수집가', '인사팀 단골 손님', '엑셀 성애자로 개과천선', '팀장님의 새 타깃']
+    },
+    resKicker:'🔔 30초 근무 종료!', resKickerFired:'📄 시말서 당첨!', resTitle:'오늘의 루팡 결과서',
+    officeTitleLabel:'🏷️ 오늘의 사내 별명', statMoney:'오늘 뽑은 루팡 머니',
+    statCombo:'최고 콤보', statDodges:'완벽 연기', statCaught:'시말서',
+    btnSave:'📸 결과 카드 저장', btnShare:'🔗 링크 복사·공유하기', btnAgain:'🔄 다시 루팡하기',
+    cardMaking:'카드 만드는 중…', previewFail:'미리보기를 만들지 못했어요',
+    savedToast:'결과 카드가 저장됐어요! 📸', copiedToast:'링크가 복사됐어요! 📋', sharedToast:'공유 완료! 💌',
+    linkPrefix:'링크: ', saveFail:'카드 저장에 실패했어요 😢',
+    shareText:'💸 월급 루팡 시뮬레이터 30초 결과! {grade} · 오늘 뽑은 루팡 머니 {money} · 사내 별명: {title}',
+    cardHeader:'💸 월급 루팡 시뮬레이터 · 루팡 결과서', cardMoneyL:'오늘 뽑은 루팡 머니',
+    cardOfficeTitleL:'오늘의 사내 별명', cardBossL:'👔 팀장님 한마디',
+    cardBossSafe:'“흠… 엑셀이네. 다행이다.”', cardBossFired:'“시말서 3장. 내일 회의 때 보자.”',
+    cardThanks:'내일도 팀장님 몰래 화이팅! 💸', cardFooter:'💸 월급 루팡 시뮬레이터 · salary-lupin',
+    filePrefix:'월급루팡_결과_', muteOff:'효과음 끄기', muteOn:'효과음 켜기'
+  },
+  en: {
+    htmlLang:'en', native:'English', short:'EN', docTitle:'💸 Salary Lupin Simulator',
+    kicker:'🕶️ 30-Second Sneaky Survival', title1:'Salary Lupin', title2:'Simulator',
+    subtitle:'Slack off behind your boss’s back and milk that paycheck!',
+    how1t:'Slack Attack', how1d:'Tap shopping, webtoons, stocks & spacing out to earn lupin cash',
+    how2t:'⚠️ When a warning flashes', how2d:'Switch to “Open Excel” within a second!',
+    how3t:'👀 While the boss watches', how3d:'Stay in Excel! Get caught 3 times = busted!',
+    trustRule:'❤️❤️❤️ 3 written warnings = Written Warning Ending!',
+    startBtn:'Start Slacking 💸',
+    langTitle:'🌐 Choose Language',
+    homeBtn:'🏠 Home', secUnit:'s', comboUnit:' combo',
+    phaseAway:'🟢 Slack Time! Go wild!',
+    awaySub:'Excel can stay off — full slack mode!',
+    phaseWarn:'⚠️ Boss Approaching!',
+    warnSub:'Open Excel NOW!!',
+    phaseWatch:'👀 Boss Is Watching!',
+    watchSub:'One slip = written warning!',
+    bossAway:'Grabbing a coffee, be right back~',
+    bossWarn:'Hmm… what’s going on over there?',
+    bossWatch:'Looking busy today. Good.',
+    bossSafe:'Oh… it’s Excel. Phew.',
+    workBtn:'💻 Look Busy (Open Excel)',
+    workBtnSub:'⚠️ Tap here the instant a warning flashes!',
+    workBtnOn:'✅ Excel Open · Looking Busy…',
+    workBtnOnSub:'Safe! Keep it up until the boss leaves',
+    act_shop:'Window Shopping', act_shopSub:'Fill that cart, feel rich',
+    act_webtoon:'Webtoon Binge', act_webtoonSub:'Can’t stop at “next episode”',
+    act_stock:'Check Stocks', act_stockSub:'Please be green today…',
+    act_daze:'Spacing Out', act_dazeSub:'Get paid for doing nothing',
+    floatWork:'💻 Excel ON!', floatCaught:'💀 CAUGHT!', floatDodge:'🎭 Perfect Act!', floatJackpot:'JACKPOT!',
+    toastCaught:'🚨 Busted! Written warning +1',
+    toastCombo:'🔥 {n} combo! Hands getting faster!',
+    grade_legend:{ title:'Legendary Lupin', desc:'Never got caught and milked the whole paycheck! Office legend unlocked!' },
+    grade_pro:{ title:'Stealth Pro', desc:'Smooth hands! Even the boss didn’t notice a thing.' },
+    grade_rookie:{ title:'Rookie Lupin', desc:'Survived by a hair! Be sneakier next time.' },
+    grade_fired:{ title:'Written Warning Ending', desc:'Three warnings collected… Only Excel from tomorrow on ㅠㅠ' },
+    titles:{
+      legend:['Legend of Salary Lupin', 'Excel Alchemist', 'Secretly Rich Employee', 'Ghost of the Office'],
+      pro:['Stealth Hand Master', 'Pro Slacker', 'Sixth-Sense Lupin', 'Monitor Angle Master'],
+      rookie:['Newbie Under Observation', 'Clock-Out Dreamer', 'Almost-Caught Survivor', 'Living on the Edge'],
+      fired:['Warning Collector', 'HR’s Favorite Guest', 'Reformed Excel Lover', 'Boss’s New Target']
+    },
+    resKicker:'🔔 30-Second Shift Over!', resKickerFired:'📄 Written Warning!', resTitle:'Today’s Lupin Report',
+    officeTitleLabel:'🏷️ Today’s Office Nickname', statMoney:'Lupin Money Earned',
+    statCombo:'Best Combo', statDodges:'Perfect Acting', statCaught:'Warnings',
+    btnSave:'📸 Save Result Card', btnShare:'🔗 Copy · Share Link', btnAgain:'🔄 Slack Again',
+    cardMaking:'Making card…', previewFail:"Couldn't build preview",
+    savedToast:'Result card saved! 📸', copiedToast:'Link copied! 📋', sharedToast:'Shared! 💌',
+    linkPrefix:'Link: ', saveFail:"Couldn't save the card 😢",
+    shareText:'💸 Salary Lupin Simulator 30s result! {grade} · Lupin money {money} · Office nickname: {title}',
+    cardHeader:'💸 Salary Lupin Simulator · Lupin Report', cardMoneyL:'Lupin Money Earned',
+    cardOfficeTitleL:'Today’s Office Nickname', cardBossL:'👔 Boss’s Comment',
+    cardBossSafe:'“Oh… it’s Excel. Carry on.”', cardBossFired:'“Three warnings. See me tomorrow.”',
+    cardThanks:'Slack on, secretly, tomorrow too! 💸', cardFooter:'💸 Salary Lupin Simulator · salary-lupin',
+    filePrefix:'salary_lupin_result_', muteOff:'Mute sound', muteOn:'Unmute sound'
+  },
+  ja: {
+    htmlLang:'ja', native:'日本語', short:'JA', docTitle:'💸 給料ルパン シミュレーター',
+    kicker:'🕶️ 30秒サボり生存ゲーム', title1:'給料ルパン', title2:'シミュレーター',
+    subtitle:'部長の目を盗んでサボり、給料をちょろまかせ！',
+    how1t:'サボり全開', how1d:'ショッピング・ウェブトゥーン・株・ぼーっとのタップでルパンマネー獲得',
+    how2t:'⚠️ 警告が出たら', how2d:'1秒以内に「エクセルを開く」へ切替！',
+    how3t:'👀 監視中は', how3d:'エクセル維持！サボって捕まったら始末書+1、3枚で終了！',
+    trustRule:'❤️❤️❤️ 始末書3枚＝始末書エンディング！',
+    startBtn:'ルパン開始 💸',
+    langTitle:'🌐 言語を選択',
+    homeBtn:'🏠 最初へ', secUnit:'秒', comboUnit:'コンボ',
+    phaseAway:'🟢 サボりタイム！思う存分どうぞ！',
+    awaySub:'今はエクセルを閉じてOK — サボり全開！',
+    phaseWarn:'⚠️ 部長が接近中！',
+    warnSub:'今すぐエクセルを開け!!',
+    phaseWatch:'👀 部長が監視中！エクセル開け!!',
+    watchSub:'サボったら始末書行き！',
+    bossAway:'ちょっとコーヒー行ってくるね〜',
+    bossWarn:'あれ…あの席、何してるんだ？',
+    bossWatch:'うん、今日も真面目にやってるな。',
+    bossSafe:'ふむ…エクセルか。よかった。',
+    workBtn:'💻 仕事してるフリ（エクセルを開く）',
+    workBtnSub:'⚠️ 警告が出たらここをすぐタップ！',
+    workBtnOn:'✅ エクセル起動 · 仕事のフリ中…',
+    workBtnOnSub:'安全！部長が通り過ぎるまで維持',
+    act_shop:'ネットショッピング', act_shopSub:'カートに入れるだけでも幸せ',
+    act_webtoon:'ウェブトゥーン一気見', act_webtoonSub:'続きが気になって止まらない！',
+    act_stock:'株価チェック', act_stockSub:'今日は緑色でありますように…',
+    act_daze:'ぼーっとする', act_dazeSub:'何もしなくても給料は出る',
+    floatWork:'💻 エクセル起動！', floatCaught:'💀 バレた！', floatDodge:'🎭 完璧な演技！', floatJackpot:'ストップ高！',
+    toastCaught:'🚨 バレた！始末書 +1',
+    toastCombo:'🔥 {n}コンボ！指がどんどん速くなる！',
+    grade_legend:{ title:'伝説のルパン', desc:'一度もバレずに給料を丸ごと搾り取った！社内伝説の仲間入り！' },
+    grade_pro:{ title:'密やかなプロ', desc:'見事な手さばき！部長もまったく気づかなかった。' },
+    grade_rookie:{ title:'新入りルパン', desc:'ギリギリ生還！次はもっと密やかに狙おう。' },
+    grade_fired:{ title:'始末書エンディング', desc:'始末書3枚完成…明日からはエクセルだけ開きます ㅠㅠ' },
+    titles:{
+      legend:['給料ルパン界の伝説', 'エクセルの錬金術師', '部長に内緒の金持ち', 'オフィスの幽霊'],
+      pro:['密やかな手さばき名人', 'サボりのプロ', '勘の鋭いルパン', 'モニター角度マスター'],
+      rookie:['要観察の新入りルパン', '定時だけを夢見る見習い', 'バレそうでバレない', 'スレスレ生還者'],
+      fired:['始末書コレクター', '人事部の常連客', 'エクセル好きに改心', '部長の新しいターゲット']
+    },
+    resKicker:'🔔 30秒の勤務終了！', resKickerFired:'📄 始末書確定！', resTitle:'今日のルパン結果書',
+    officeTitleLabel:'🏷️ 今日の社内あだ名', statMoney:'今日稼いだルパンマネー',
+    statCombo:'最高コンボ', statDodges:'完璧な演技', statCaught:'始末書',
+    btnSave:'📸 結果カードを保存', btnShare:'🔗 リンクをコピー・共有', btnAgain:'🔄 もう一回ルパンする',
+    cardMaking:'カード作成中…', previewFail:'プレビューを作れませんでした',
+    savedToast:'結果カードを保存しました！ 📸', copiedToast:'リンクをコピーしました！ 📋', sharedToast:'共有完了！ 💌',
+    linkPrefix:'リンク: ', saveFail:'カードを保存できませんでした 😢',
+    shareText:'💸 給料ルパン シミュレーター30秒結果！ {grade} · 今日のルパンマネー {money} · 社内あだ名: {title}',
+    cardHeader:'💸 給料ルパン シミュレーター · ルパン結果書', cardMoneyL:'今日稼いだルパンマネー',
+    cardOfficeTitleL:'今日の社内あだ名', cardBossL:'👔 部長のひとこと',
+    cardBossSafe:'「ふむ…エクセルか。よかった。」', cardBossFired:'「始末書3枚。明日の会議で話そう。」',
+    cardThanks:'明日も部長に隠れて頑張ろう！ 💸', cardFooter:'💸 給料ルパン シミュレーター · salary-lupin',
+    filePrefix:'給料ルパン_結果_', muteOff:'効果音オフ', muteOn:'効果音オン'
+  },
+  zh: {
+    htmlLang:'zh-Hant', native:'繁體中文', short:'繁中', docTitle:'💸 薪水小偷模擬器',
+    kicker:'🕶️ 30秒偷懶生存遊戲', title1:'薪水小偷', title2:'模擬器',
+    subtitle:'在主管背後偷偷摸魚，把薪水偷好偷滿！',
+    how1t:'摸魚全開', how1d:'狂點網購、追劇、看股市、發呆賺偷薪水錢',
+    how2t:'⚠️ 警告閃爍時', how2d:'1秒內立刻切換成「打開 Excel」！',
+    how3t:'👀 主管監視中', how3d:'維持 Excel！摸魚被抓 +1，集滿3張就完蛋！',
+    trustRule:'❤️❤️❤️ 悔過書3張 = 悔過書結局！',
+    startBtn:'開始偷薪水 💸',
+    langTitle:'🌐 選擇語言',
+    homeBtn:'🏠 回到首頁', secUnit:'秒', comboUnit:'連擊',
+    phaseAway:'🟢 偷懶時間！盡情摸魚吧！',
+    awaySub:'現在可以關掉 Excel — 摸魚全開！',
+    phaseWarn:'⚠️ 主管接近中！',
+    warnSub:'快打開 Excel!!',
+    phaseWatch:'👀 主管監視中！快開 Excel!!',
+    watchSub:'摸魚就等著收悔過書！',
+    bossAway:'我去泡杯咖啡，馬上回來～',
+    bossWarn:'咦…那個位子在幹嘛？',
+    bossWatch:'嗯，今天也很認真嘛。',
+    bossSafe:'喔…是 Excel 啊。還好。',
+    workBtn:'💻 裝忙中（打開 Excel）',
+    workBtnSub:'⚠️ 警告一閃就馬上點這裡！',
+    workBtnOn:'✅ Excel 已開 · 裝忙中…',
+    workBtnOnSub:'安全！維持到主管走過去為止',
+    act_shop:'網購逛逛', act_shopSub:'光填購物車就開心',
+    act_webtoon:'漫畫追到飽', act_webtoonSub:'下一話根本停不下來！',
+    act_stock:'看股市', act_stockSub:'今天拜託是綠的…',
+    act_daze:'放空發呆', act_dazeSub:'什麼都不做也有薪水拿',
+    floatWork:'💻 Excel 啟動！', floatCaught:'💀 被抓到了！', floatDodge:'🎭 完美演技！', floatJackpot:'漲停板！',
+    toastCaught:'🚨 被抓到了！悔過書 +1',
+    toastCombo:'🔥 {n}連擊！手越來越快了！',
+    grade_legend:{ title:'傳說級小偷', desc:'一次都沒被抓，把薪水整包偷出來！成為辦公室傳說！' },
+    grade_pro:{ title:'低調高手', desc:'手腳俐落！主管完全沒發現。' },
+    grade_rookie:{ title:'菜鳥小偷', desc:'驚險生還！下次再偷偷摸摸一點吧。' },
+    grade_fired:{ title:'悔過書結局', desc:'悔過書3張達成…明天開始只能乖乖開 Excel 了 ㅠㅠ' },
+    titles:{
+      legend:['偷薪界的傳說', 'Excel 鍊金術師', '主管背後的低調富翁', '辦公室幽靈'],
+      pro:['低調神手', '摸魚高手', '第六感小偷', '螢幕角度大師'],
+      rookie:['重點觀察菜鳥', '等打卡下班的實習生', '快被抓又沒被抓', '驚險倖存者'],
+      fired:['悔過書收集者', '人事室常客', '改過向善的 Excel 控', '主管的新目標']
+    },
+    resKicker:'🔔 30秒上班結束！', resKickerFired:'📄 悔過書確認！', resTitle:'今日小偷成果報告',
+    officeTitleLabel:'🏷️ 今日辦公室綽號', statMoney:'今天偷到的薪水',
+    statCombo:'最高連擊', statDodges:'完美演技', statCaught:'悔過書',
+    btnSave:'📸 儲存結果卡片', btnShare:'🔗 複製·分享連結', btnAgain:'🔄 再偷一次薪水',
+    cardMaking:'製作卡片中…', previewFail:'無法製作預覽',
+    savedToast:'結果卡片已儲存！ 📸', copiedToast:'已複製連結！ 📋', sharedToast:'分享完成！ 💌',
+    linkPrefix:'連結: ', saveFail:'卡片儲存失敗 😢',
+    shareText:'💸 薪水小偷模擬器 30秒成果！ {grade} · 今天偷到的薪水 {money} · 辦公室綽號: {title}',
+    cardHeader:'💸 薪水小偷模擬器 · 小偷成果報告', cardMoneyL:'今天偷到的薪水',
+    cardOfficeTitleL:'今日辦公室綽號', cardBossL:'👔 主管的一句話',
+    cardBossSafe:'「喔…是 Excel 啊。繼續吧。」', cardBossFired:'「悔過書3張。明天開會見。」',
+    cardThanks:'明天也要偷偷加油！ 💸', cardFooter:'💸 薪水小偷模擬器 · salary-lupin',
+    filePrefix:'薪水小偷_結果_', muteOff:'關閉音效', muteOn:'開啟音效'
+  }
+};
+
+/* ================= language helpers ================= */
+function detectLang(){
+  var saved = null;
+  try { saved = localStorage.getItem('sl_lang'); } catch(e){}
+  if (saved && I18N[saved]) return saved;
+  var nav = String(navigator.language || 'ko').toLowerCase();
+  if (nav.indexOf('ko') === 0) return 'ko';
+  if (nav.indexOf('ja') === 0) return 'ja';
+  if (nav.indexOf('zh') === 0) return 'zh';
+  if (nav.indexOf('en') === 0) return 'en';
+  return 'ko';
+}
+var curLang = 'ko';
+var L = I18N.ko;
+
+function fmtNum(n){ return Number(n).toLocaleString('en-US'); }
+function fmtMoney(n, lang){
+  var s = fmtNum(n);
+  if (lang === 'ko' || !lang) return s + '원';
+  if (lang === 'ja') return s + 'ウォン';
+  return '₩' + s;
+}
+function fmtRange(a, b, lang){
+  if (lang === 'ko') return '+' + fmtNum(a) + '~' + fmtNum(b) + '원';
+  if (lang === 'ja') return '+' + fmtNum(a) + '~' + fmtNum(b) + 'ウォン';
+  return '₩' + fmtNum(a) + '~' + fmtNum(b);
+}
+function fmtDateLabel(d, lang){
+  var wdKo = ['일','월','화','수','목','금','토'];
+  var wdEn = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var wdJa = ['日','月','火','水','木','金','土'];
+  var mEn = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  if (lang === 'en') return mEn[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear() + ' (' + wdEn[d.getDay()] + ')';
+  if (lang === 'ja' || lang === 'zh') return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日（' + wdJa[d.getDay()] + '）';
+  return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + wdKo[d.getDay()] + ')';
+}
+function tpl(str, vars){
+  var out = str;
+  for (var k in vars) { if (Object.prototype.hasOwnProperty.call(vars, k)) out = out.replace(new RegExp('\\{' + k + '\\}', 'g'), vars[k]); }
+  return out;
+}
+function rand(a, b){ return a + Math.random() * (b - a); }
+function $(s){ return document.querySelector(s); }
+
+/* ================= DOM refs ================= */
+var app = $('#app');
+var screens = { start: $('#screen-start'), game: $('#screen-game'), result: $('#screen-result') };
+var fx = $('#fx');
+var toastEl = $('#toast');
+var langModal = $('#lang-modal');
+var statusMain = $('#status-main');
+var statusSub = $('#status-sub');
+var bossEmoji = $('#boss-emoji');
+var bossBubble = $('#boss-bubble');
+var workBtn = $('#btn-work');
+var workMain = $('#work-main');
+var workSub = $('#work-sub');
+var hudHearts = $('#hud-hearts');
+var trustPill = $('#trust-pill');
+var comboPill = $('#combo-pill');
+var timebar = $('#timebar');
+var timeFill = $('#time-fill');
+var cardThumb = $('#card-thumb');
+var btnStart = $('#btn-start');
+var btnAgain = $('#btn-again');
+var btnHome = $('#btn-home');
+var btnSave = $('#btn-save');
+var btnShare = $('#btn-share');
+var btnMute = $('#btn-mute');
+var gradeCard = $('#grade-card');
+var resKicker = $('#res-kicker');
+var resOfficeTitle = $('#res-office-title');
+
+/* ================= state ================= */
+var screenName = 'start';
+var running = false;
+var phase = 'away';           // away | warn | watch
+var mode = 'slack';           // slack | work
+var money = 0, trust = START_TRUST;
+var combo = 0, maxCombo = 0, caught = 0, dodges = 0, taps = 0, workSwitches = 0;
+var startAt = 0, endAt = 0, phaseEndAt = 0;
+var caughtThisWatch = false, justDodged = false;
+var lastTapAt = -99999, lastGainAt = -99999, lastWarnBeep = -99999, lastSec = -1;
+var result = null;
+var toastTimer = null, endTimer = null;
+var muted = false;
+var AC = null;
+
+/* ================= audio ================= */
+function ensureAudio(){
+  if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){} }
+  if (AC && AC.state === 'suspended') { try { AC.resume(); } catch(e){} }
+}
+function tone(freq, dur, type, vol, delay, slideTo){
+  if (!AC || muted) return;
+  try {
+    var t0 = AC.currentTime + (delay || 0);
+    var o = AC.createOscillator(), g = AC.createGain();
+    o.type = type || 'sine';
+    o.frequency.setValueAtTime(freq, t0);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol || 0.05, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(AC.destination);
+    o.start(t0); o.stop(t0 + dur + 0.03);
+  } catch(e){}
+}
+var sfx = {
+  tap: function(c){ var f = 480 + Math.min(c || 1, 20) * 38; tone(f, 0.055, 'triangle', 0.045); },
+  coin: function(){ tone(1175, 0.07, 'square', 0.035); tone(1568, 0.12, 'square', 0.035, 0.06); },
+  jackpot: function(){ tone(1319, 0.07, 'square', 0.045); tone(1568, 0.07, 'square', 0.045, 0.07); tone(2093, 0.16, 'square', 0.045, 0.14); },
+  click: function(){ tone(520, 0.05, 'sine', 0.05); },
+  switchWork: function(){ tone(392, 0.06, 'square', 0.04); tone(523, 0.09, 'square', 0.04, 0.06); },
+  warn: function(){ tone(988, 0.09, 'square', 0.05); tone(988, 0.09, 'square', 0.05, 0.16); },
+  warnTick: function(){ tone(1175, 0.045, 'square', 0.035); },
+  watched: function(){ tone(196, 0.22, 'sawtooth', 0.045); tone(147, 0.28, 'sawtooth', 0.04, 0.05); },
+  caught: function(){ tone(330, 0.35, 'sawtooth', 0.07, 0, 90); tone(110, 0.4, 'square', 0.05, 0.05); },
+  dodge: function(){ tone(659, 0.06, 'triangle', 0.04); tone(880, 0.1, 'triangle', 0.04, 0.06); },
+  tick: function(){ tone(880, 0.04, 'sine', 0.04); },
+  start: function(){ tone(523, 0.08, 'triangle', 0.05); tone(659, 0.08, 'triangle', 0.05, 0.08); tone(784, 0.14, 'triangle', 0.05, 0.16); },
+  finish: function(){ tone(523, 0.11, 'triangle', 0.055); tone(659, 0.11, 'triangle', 0.055, 0.11); tone(784, 0.11, 'triangle', 0.055, 0.22); tone(1047, 0.26, 'triangle', 0.06, 0.33); }
+};
+function refreshMuteBtn(){
+  btnMute.textContent = muted ? '🔇' : '🔊';
+  btnMute.setAttribute('aria-label', muted ? L.muteOn : L.muteOff);
+  btnMute.setAttribute('aria-pressed', muted ? 'true' : 'false');
+}
+
+/* ================= toast & floats ================= */
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 1500);
+}
+function floatAt(x, y, text, cls){
+  var d = document.createElement('div');
+  d.className = 'float-txt ' + (cls || '');
+  d.textContent = text;
+  d.style.left = x + 'px'; d.style.top = y + 'px';
+  fx.appendChild(d);
+  setTimeout(function(){ if (d.parentNode) d.parentNode.removeChild(d); }, 1080);
+}
+function floatText(el, text, cls){
+  var appR = app.getBoundingClientRect(), r = el.getBoundingClientRect();
+  floatAt(r.left - appR.left + r.width / 2, r.top - appR.top + r.height * 0.36, text, cls);
+}
+function floatCenter(text, cls){
+  floatAt(app.clientWidth / 2, app.clientHeight * 0.42, text, cls);
+}
+
+/* ================= UI update ================= */
+function updateHUD(){
+  $('#hud-money').textContent = fmtMoney(money, curLang);
+  var hearts = '';
+  for (var i = 0; i < START_TRUST; i++) hearts += i < trust ? '❤️' : '🖤';
+  hudHearts.textContent = hearts;
+  trustPill.classList.toggle('danger', trust <= 1);
+  $('#hud-combo').textContent = combo;
+  comboPill.classList.toggle('hot', combo >= 5);
+}
+function updateTimer(rem){
+  var sec = Math.max(0, Math.ceil(rem / 1000));
+  if (sec !== lastSec) {
+    lastSec = sec;
+    $('#hud-time').textContent = sec;
+    if (running && sec <= 5 && sec > 0) sfx.tick();
+  }
+  timeFill.style.width = (Math.max(0, Math.min(1, rem / ROUND_MS)) * 100) + '%';
+  timebar.classList.toggle('urgent', running && sec <= 5);
+}
+function updateActGains(){
+  var els = document.querySelectorAll('[data-gain]');
+  for (var i = 0; i < els.length; i++) {
+    var A = ACTS[els[i].getAttribute('data-gain')];
+    if (A) els[i].textContent = fmtRange(A.min, A.max, curLang);
+  }
+}
+function updateWorkUI(){
+  var on = mode === 'work';
+  workMain.textContent = on ? L.workBtnOn : L.workBtn;
+  workSub.textContent = on ? L.workBtnOnSub : L.workBtnSub;
+}
+function setMode(m){
+  if (mode === m) return;
+  mode = m;
+  app.dataset.mode = mode;
+  updateWorkUI();
+}
+function applyPhaseUI(){
+  app.dataset.phase = phase;
+  app.dataset.mode = mode;
+  var mainKey = phase === 'away' ? 'phaseAway' : (phase === 'warn' ? 'phaseWarn' : 'phaseWatch');
+  statusMain.textContent = L[mainKey];
+  statusSub.textContent = L[phase + 'Sub'];
+  bossEmoji.textContent = phase === 'away' ? '🚶‍♂️' : (phase === 'warn' ? '🧐' : '👀');
+  bossBubble.textContent = phase === 'warn' ? L.bossWarn : (phase === 'watch' ? L.bossWatch : (justDodged ? L.bossSafe : L.bossAway));
+  updateWorkUI();
+}
+function fillResultUI(){
+  var R = result; if (!R) return;
+  var g = L['grade_' + R.gradeKey];
+  resKicker.textContent = R.fired ? L.resKickerFired : L.resKicker;
+  resKicker.classList.toggle('fired', R.fired);
+  gradeCard.classList.toggle('fired', R.fired);
+  $('#res-grade-emoji').textContent = GRADE_EMOJI[R.gradeKey];
+  $('#res-grade-title').textContent = g.title;
+  $('#res-grade-desc').textContent = g.desc;
+  resOfficeTitle.textContent = '“' + L.titles[R.gradeKey][R.titleIdx] + '”';
+  $('#res-money').textContent = fmtMoney(R.money, curLang);
+  $('#res-combo').textContent = '🔥 ' + R.maxCombo;
+  $('#res-dodges').textContent = '🎭 ' + R.dodges;
+  $('#res-caught').textContent = '📄 ' + R.caught;
+  cardThumb.style.padding = '26px 10px';
+  cardThumb.textContent = L.cardMaking;
+}
+
+/* ================= language ================= */
+function updateModalActive(){
+  var opts = langModal.querySelectorAll('.lang-opt');
+  for (var i = 0; i < opts.length; i++) opts[i].classList.toggle('active', opts[i].getAttribute('data-lang') === curLang);
+}
+function openLangModal(){ updateModalActive(); langModal.hidden = false; }
+function closeLangModal(){ langModal.hidden = true; }
+
+function applyLanguage(lang, save){
+  if (!I18N[lang]) lang = 'ko';
+  curLang = lang; L = I18N[lang];
+  document.documentElement.lang = L.htmlLang;
+  document.title = L.docTitle;
+  var nodes = document.querySelectorAll('[data-i18n]');
+  for (var i = 0; i < nodes.length; i++) {
+    var key = nodes[i].getAttribute('data-i18n');
+    if (L[key] != null) nodes[i].textContent = L[key];
+  }
+  var btns = document.querySelectorAll('.btn-lang');
+  for (var k = 0; k < btns.length; k++) {
+    btns[k].textContent = btns[k].classList.contains('lang-hud') ? ('🌐 ' + L.short) : ('🌐 ' + L.native + ' ▾');
+  }
+  var lt = $('#lang-sheet-title'); if (lt) lt.textContent = L.langTitle;
+  if (save) { try { localStorage.setItem('sl_lang', lang); } catch(e){} }
+  refreshMuteBtn();
+  updateModalActive();
+  updateActGains();
+  if (screenName === 'game') {
+    applyPhaseUI();
+    updateHUD();
+  } else if (screenName === 'result' && result) {
+    fillResultUI();
+    ensureFonts().then(function(){ refreshCardPreview(); });
+  }
+}
+
+/* ================= game flow ================= */
+function showScreen(name){
+  screenName = name;
+  for (var k in screens) { if (screens[k]) screens[k].classList.toggle('active', k === name); }
+  if (screens[name]) screens[name].scrollTop = 0;
+}
+function resetGame(){
+  clearTimeout(endTimer); endTimer = null;
+  running = false;
+  money = 0; trust = START_TRUST; combo = 0; maxCombo = 0; caught = 0; dodges = 0; taps = 0; workSwitches = 0;
+  mode = 'slack'; phase = 'away'; caughtThisWatch = false; justDodged = false;
+  lastTapAt = -99999; lastGainAt = -99999; lastWarnBeep = -99999; lastSec = -1;
+  result = null;
+  fx.innerHTML = '';
+  screens.game.classList.remove('shake');
+  cardThumb.style.padding = '26px 10px';
+  cardThumb.textContent = L.cardMaking;
+  timeFill.style.width = '100%'; timebar.classList.remove('urgent');
+  $('#hud-time').textContent = Math.ceil(ROUND_MS / 1000);
+  app.dataset.phase = 'away'; app.dataset.mode = 'slack';
+  updateHUD(); updateWorkUI(); applyPhaseUI();
+}
+function startGame(){
+  ensureAudio();
+  clearTimeout(endTimer); endTimer = null;
+  resetGame();
+  sfx.start();
+  showScreen('game');
+  var now = performance.now();
+  startAt = now; endAt = now + ROUND_MS; running = true;
+  phase = 'away'; justDodged = false;
+  phaseEndAt = now + rand(2300, 3000);
+  applyPhaseUI(); updateHUD(); updateTimer(ROUND_MS);
+  ga('game_start', { lang: curLang });
+}
+function comboMult(c){ return 1 + Math.min(Math.max(c - 1, 0), MAX_MULT_STEPS) * 0.05; }
+
+function enterPhase(p, now){
+  phase = p;
+  var late = (endAt - now) < 10000;
+  if (p === 'away') {
+    phaseEndAt = now + rand(late ? AWAY_LATE_MIN : AWAY_EARLY_MIN, late ? AWAY_LATE_MAX : AWAY_EARLY_MAX);
+  } else if (p === 'warn') {
+    phaseEndAt = now + rand(WARN_MIN, WARN_MAX);
+    justDodged = false;
+    lastWarnBeep = -99999;
+    sfx.warn();
+  } else {
+    phaseEndAt = now + rand(late ? WATCH_LATE_MIN : WATCH_EARLY_MIN, late ? WATCH_LATE_MAX : WATCH_EARLY_MAX);
+    caughtThisWatch = false;
+    sfx.watched();
+  }
+  applyPhaseUI();
+}
+function advancePhase(now){
+  if (phase === 'away') {
+    enterPhase('warn', now);
+  } else if (phase === 'warn') {
+    enterPhase('watch', now);
+    if (running && mode === 'slack') catchPlayer();
+  } else if (phase === 'watch') {
+    var safe = !caughtThisWatch;
+    if (safe) {
+      dodges++;
+      floatCenter(L.floatDodge, 'info');
+      sfx.dodge();
+    }
+    justDodged = safe;
+    enterPhase('away', now);
+  }
+}
+function catchPlayer(){
+  if (!running || caughtThisWatch) return;
+  caughtThisWatch = true;
+  caught++;
+  trust = Math.max(0, trust - 1);
+  combo = 0; lastTapAt = -99999;
+  setMode('work');
+  updateHUD();
+  screens.game.classList.remove('shake'); void screens.game.offsetWidth; screens.game.classList.add('shake');
+  floatCenter(L.floatCaught, 'bad');
+  sfx.caught();
+  try { if (navigator.vibrate) navigator.vibrate([70, 40, 90]); } catch(e){}
+  toast(L.toastCaught);
+  ga('caught', { trust: trust, phase: phase, lang: curLang });
+  if (trust <= 0) {
+    running = false;
+    endTimer = setTimeout(function(){ endTimer = null; endRound(true); }, 900);
+  }
+}
+function handleAct(key, el){
+  if (!running) return;
+  var now = performance.now();
+  if (phase === 'watch') { catchPlayer(); return; }
+  if (now - lastGainAt < TAP_CD) return;
+  lastGainAt = now;
+  if (mode !== 'slack') setMode('slack');
+  var A = ACTS[key];
+  var base = rand(A.min, A.max);
+  base = Math.round(base / 50) * 50;
+  var jack = false;
+  if (A.jackpot && Math.random() < A.jackpot) {
+    jack = true;
+    base = Math.round(base * 3 / 50) * 50;
+  }
+  if (now - lastTapAt <= COMBO_WINDOW) combo++; else combo = 1;
+  lastTapAt = now;
+  if (combo > maxCombo) maxCombo = combo;
+  taps++;
+  var mult = comboMult(combo);
+  var earn = Math.round(base * mult / 10) * 10;
+  money += earn;
+  el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+  var txt = jack ? ('📈 ' + L.floatJackpot + ' +' + fmtMoney(earn, curLang)) : ('+' + fmtMoney(earn, curLang));
+  floatText(el, txt, jack ? 'big' : (mult >= 1.5 ? 'gold' : ''));
+  if (jack) sfx.jackpot(); else if (combo % 10 === 0) sfx.coin(); else sfx.tap(combo);
+  if (combo % 10 === 0) toast(tpl(L.toastCombo, { n: combo }));
+  updateHUD();
+}
+function handleWork(){
+  if (!running) return;
+  if (mode !== 'work') {
+    workSwitches++;
+    setMode('work');
+    sfx.switchWork();
+    floatText(workBtn, L.floatWork, 'info');
+  } else {
+    sfx.click();
+  }
+}
+function endRound(fired){
+  if (result) return;
+  running = false;
+  var gradeKey;
+  if (fired || trust <= 0) gradeKey = 'fired';
+  else if (trust === START_TRUST && money >= LEGEND_MIN) gradeKey = 'legend';
+  else if (money >= PRO_MIN) gradeKey = 'pro';
+  else gradeKey = 'rookie';
+  var titles = L.titles[gradeKey];
+  var titleIdx = Math.abs(Math.floor(money / 100) + taps * 7 + caught * 31 + maxCombo) % titles.length;
+  result = {
+    money: money, trust: trust, caught: caught, dodges: dodges,
+    maxCombo: maxCombo, taps: taps, workSwitches: workSwitches,
+    fired: gradeKey === 'fired', gradeKey: gradeKey, titleIdx: titleIdx, date: new Date()
+  };
+  ga('game_complete', { money: money, trust: trust, caught: caught, dodges: dodges, max_combo: maxCombo, grade: gradeKey, lang: curLang });
+  sfx.finish();
+  app.dataset.phase = 'away';
+  fillResultUI();
+  showScreen('result');
+  ensureFonts().then(function(){ refreshCardPreview(); });
+}
+function goHome(){
+  var was = running;
+  clearTimeout(endTimer); endTimer = null;
+  running = false;
+  toastEl.classList.remove('show');
+  langModal.hidden = true;
+  resetGame();
+  showScreen('start');
+  if (was) ga('game_home', { lang: curLang });
+}
+
+/* ================= loop ================= */
+function frame(now){
+  if (running) {
+    var rem = endAt - now;
+    if (rem <= 0) {
+      endRound(false);
+    } else {
+      updateTimer(rem);
+      if (now >= phaseEndAt) advancePhase(now);
+      if (running && phase === 'warn' && now - lastWarnBeep >= 260) {
+        lastWarnBeep = now;
+        sfx.warnTick();
+      }
+      if (running && combo > 0 && now - lastTapAt > COMBO_WINDOW) {
+        combo = 0;
+        updateHUD();
+      }
+    }
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ================= fonts & canvas card ================= */
+function ensureFonts(){
+  if (!document.fonts || !document.fonts.load) return Promise.resolve();
+  var jobs = [];
+  try {
+    jobs.push(document.fonts.load('400 48px Jua'));
+    jobs.push(document.fonts.load('700 28px "Noto Sans KR"'));
+    jobs.push(document.fonts.load('600 28px "Noto Sans KR"'));
+    if (curLang === 'ja') {
+      jobs.push(document.fonts.load('800 28px "Noto Sans JP"'));
+      jobs.push(document.fonts.load('600 28px "Noto Sans JP"'));
+    }
+    if (curLang === 'zh') {
+      jobs.push(document.fonts.load('800 28px "Noto Sans TC"'));
+      jobs.push(document.fonts.load('600 28px "Noto Sans TC"'));
+    }
+  } catch(e){}
+  return Promise.all(jobs).then(function(){ return document.fonts.ready; }).catch(function(){});
+}
+function rrect(c, x, y, w, h, r){
+  c.beginPath();
+  c.moveTo(x + r, y);
+  c.arcTo(x + w, y, x + w, y + h, r);
+  c.arcTo(x + w, y + h, x, y + h, r);
+  c.arcTo(x, y + h, x, y, r);
+  c.arcTo(x, y, x + w, y, r);
+  c.closePath();
+}
+function wrapLines(c, text, maxW){
+  var out = [];
+  var paras = String(text).split('\n');
+  for (var pi = 0; pi < paras.length; pi++) {
+    var words = paras[pi].split(' ');
+    var cur = '';
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i];
+      var test = cur ? cur + ' ' + w : w;
+      if (c.measureText(test).width <= maxW) { cur = test; continue; }
+      if (cur) { out.push(cur); cur = ''; }
+      if (c.measureText(w).width > maxW) {
+        var chunk = '';
+        for (var ci = 0; ci < w.length; ci++) {
+          var t2 = chunk + w[ci];
+          if (c.measureText(t2).width > maxW && chunk) { out.push(chunk); chunk = w[ci]; }
+          else chunk = t2;
+        }
+        cur = chunk;
+      } else cur = w;
+    }
+    if (cur) out.push(cur);
+  }
+  return out;
+}
+function cardTitleFont(px){
+  if (curLang === 'ja') return '800 ' + px + 'px "Noto Sans JP","Noto Sans KR","Malgun Gothic",sans-serif';
+  if (curLang === 'zh') return '800 ' + px + 'px "Noto Sans TC","Noto Sans KR","Malgun Gothic",sans-serif';
+  return '400 ' + px + 'px Jua,"Noto Sans KR","Malgun Gothic",sans-serif';
+}
+function cardBodyFont(weight, px){
+  if (curLang === 'ja') return weight + ' ' + px + 'px "Noto Sans JP","Noto Sans KR","Malgun Gothic",sans-serif';
+  if (curLang === 'zh') return weight + ' ' + px + 'px "Noto Sans TC","Noto Sans KR","Malgun Gothic",sans-serif';
+  return weight + ' ' + px + 'px "Noto Sans KR","Malgun Gothic",sans-serif';
+}
+
+function buildCardCanvas(){
+  var W = 1080, H = 1350;
+  var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  var x = cv.getContext('2d');
+  var R = result;
+  if (!R) return cv;
+  var g = L['grade_' + R.gradeKey];
+  var title = L.titles[R.gradeKey][R.titleIdx] || L.titles[R.gradeKey][0];
+  var isFired = R.fired;
+  var F_EMOJI = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",serif';
+
+  // background
+  var bg = x.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#0b1224'); bg.addColorStop(0.5, '#131e3a'); bg.addColorStop(1, '#0e1730');
+  x.fillStyle = bg; x.fillRect(0, 0, W, H);
+
+  // ambient glows
+  var gl1 = x.createRadialGradient(W * 0.12, 100, 10, W * 0.12, 100, 460);
+  gl1.addColorStop(0, isFired ? 'rgba(255,77,94,.30)' : 'rgba(255,209,102,.26)');
+  gl1.addColorStop(1, 'rgba(0,0,0,0)');
+  x.fillStyle = gl1; x.fillRect(0, 0, W, H);
+  var gl2 = x.createRadialGradient(W * 0.9, H - 120, 10, W * 0.9, H - 120, 460);
+  gl2.addColorStop(0, 'rgba(61,220,151,.20)'); gl2.addColorStop(1, 'rgba(0,0,0,0)');
+  x.fillStyle = gl2; x.fillRect(0, 0, W, H);
+
+  // spreadsheet grid
+  x.strokeStyle = 'rgba(148,163,184,.07)'; x.lineWidth = 2;
+  for (var gx = 54; gx < W; gx += 54) { x.beginPath(); x.moveTo(gx, 30); x.lineTo(gx, H - 30); x.stroke(); }
+  for (var gy = 54; gy < H; gy += 54) { x.beginPath(); x.moveTo(30, gy); x.lineTo(W - 30, gy); x.stroke(); }
+
+  // frame
+  x.strokeStyle = isFired ? '#ff4d5e' : '#ffd166'; x.lineWidth = 8; rrect(x, 30, 30, W - 60, H - 60, 44); x.stroke();
+  x.strokeStyle = 'rgba(255,255,255,.12)'; x.lineWidth = 3; rrect(x, 52, 52, W - 104, H - 104, 32); x.stroke();
+
+  x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+
+  // header
+  x.fillStyle = '#a5b4fc'; x.font = cardBodyFont(700, 30);
+  x.fillText(L.cardHeader, W / 2, 106, 940);
+  x.fillStyle = '#94a3b8'; x.font = cardBodyFont(600, 24);
+  x.fillText(fmtDateLabel(R.date, curLang), W / 2, 146, 900);
+
+  // grade
+  x.font = '92px ' + F_EMOJI;
+  x.fillText(GRADE_EMOJI[R.gradeKey], W / 2, 250);
+  x.fillStyle = isFired ? '#ff8a9a' : '#ffd166'; x.font = cardTitleFont(62);
+  x.fillText(g.title, W / 2, 332, 880);
+
+  // money panel
+  x.fillStyle = 'rgba(255,255,255,.07)'; rrect(x, 90, 362, 900, 176, 34); x.fill();
+  x.strokeStyle = isFired ? 'rgba(255,138,154,.55)' : 'rgba(255,209,102,.6)'; x.lineWidth = 5; rrect(x, 90, 362, 900, 176, 34); x.stroke();
+  x.fillStyle = '#cbd5e1'; x.font = cardBodyFont(700, 28);
+  x.fillText(L.cardMoneyL, W / 2, 410, 800);
+  x.fillStyle = isFired ? '#ff8a9a' : '#ffd166'; x.font = cardTitleFont(90);
+  x.fillText(fmtMoney(R.money, curLang), W / 2, 506, 830);
+
+  // stats strip
+  var cells = [
+    ['🔥', L.statCombo, String(R.maxCombo)],
+    ['🎭', L.statDodges, String(R.dodges)],
+    ['📄', L.statCaught, String(R.caught)]
+  ];
+  for (var ci = 0; ci < 3; ci++) {
+    var cx = 90 + ci * 310;
+    x.fillStyle = 'rgba(255,255,255,.06)'; rrect(x, cx, 562, 293, 100, 24); x.fill();
+    x.strokeStyle = 'rgba(148,163,184,.28)'; x.lineWidth = 4; rrect(x, cx, 562, 293, 100, 24); x.stroke();
+    x.fillStyle = '#94a3b8'; x.font = cardBodyFont(700, 21);
+    x.fillText(cells[ci][1], cx + 146.5, 600, 262);
+    x.fillStyle = '#f8fafc'; x.font = cardTitleFont(36);
+    x.fillText(cells[ci][0] + ' ' + cells[ci][2], cx + 146.5, 644, 262);
+  }
+
+  // office title box
+  x.fillStyle = 'rgba(61,220,151,.10)'; rrect(x, 90, 686, 900, 172, 34); x.fill();
+  x.strokeStyle = 'rgba(61,220,151,.55)'; x.lineWidth = 5; x.setLineDash([14, 10]); rrect(x, 90, 686, 900, 172, 34); x.stroke(); x.setLineDash([]);
+  x.fillStyle = '#6ee7b7'; x.font = cardBodyFont(700, 25);
+  x.fillText('🏷️ ' + L.cardOfficeTitleL, W / 2, 730, 800);
+  var titleTxt = '“' + title + '”';
+  var ofs = 46; x.font = cardTitleFont(ofs);
+  var olines = wrapLines(x, titleTxt, 820);
+  while (olines.length > 2 && ofs > 28) { ofs -= 4; x.font = cardTitleFont(ofs); olines = wrapLines(x, titleTxt, 820); }
+  if (olines.length > 2) olines = olines.slice(0, 2);
+  x.fillStyle = '#f0fdf4';
+  if (olines.length === 1) {
+    x.fillText(olines[0], W / 2, 812, 820);
+  } else {
+    x.fillText(olines[0], W / 2, 798, 820);
+    x.fillText(olines[1], W / 2, 846, 820);
+  }
+
+  // desc box
+  x.fillStyle = 'rgba(255,255,255,.045)'; rrect(x, 90, 880, 900, 196, 30); x.fill();
+  x.strokeStyle = 'rgba(148,163,184,.22)'; x.lineWidth = 4; rrect(x, 90, 880, 900, 196, 30); x.stroke();
+  var dfs = 33; x.font = cardBodyFont(600, dfs);
+  var dlines = wrapLines(x, g.desc, 800);
+  while (dlines.length > 3 && dfs > 24) { dfs -= 2; x.font = cardBodyFont(600, dfs); dlines = wrapLines(x, g.desc, 800); }
+  if (dlines.length > 3) dlines = dlines.slice(0, 3);
+  var lh = Math.round(dfs * 1.4);
+  var startY = dlines.length === 1 ? 998 : (dlines.length === 2 ? 968 : 944);
+  x.fillStyle = '#e2e8f0';
+  for (var li = 0; li < dlines.length; li++) {
+    x.fillText(dlines[li], W / 2, startY + li * lh, 800);
+  }
+
+  // boss comment
+  x.fillStyle = '#94a3b8'; x.font = cardBodyFont(700, 23);
+  x.fillText(L.cardBossL, W / 2, 1118, 800);
+  x.fillStyle = isFired ? '#ff8a9a' : '#fde68a'; x.font = cardTitleFont(31);
+  x.fillText(isFired ? L.cardBossFired : L.cardBossSafe, W / 2, 1160, 860);
+
+  // footer
+  x.fillStyle = '#a5b4fc'; x.font = cardTitleFont(28);
+  x.fillText(L.cardThanks, W / 2, 1216, 860);
+  x.fillStyle = '#64748b'; x.font = cardBodyFont(700, 20);
+  x.fillText(L.cardFooter, W / 2, 1254, 920);
+
+  return cv;
+}
+
+function refreshCardPreview(){
+  if (!result) return;
+  try {
+    var cv = buildCardCanvas();
+    result.canvas = cv;
+    result.cardUrl = cv.toDataURL('image/png');
+    cardThumb.style.padding = '0';
+    cardThumb.innerHTML = '<img id="card-preview" alt="result card preview" src="' + result.cardUrl + '">';
+  } catch(e){
+    cardThumb.textContent = L.previewFail;
+  }
+}
+function downloadCard(){
+  if (!result) return;
+  ensureFonts().then(function(){
+    try {
+      var cv = buildCardCanvas();
+      var d = result.date;
+      var ymd = d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2);
+      var fname = L.filePrefix + ymd + '.png';
+      function trigger(href, revoke){
+        var a = document.createElement('a');
+        a.href = href; a.download = fname;
+        document.body.appendChild(a); a.click(); a.remove();
+        if (revoke) setTimeout(function(){ URL.revokeObjectURL(href); }, 6000);
+      }
+      if (cv.toBlob) {
+        cv.toBlob(function(blob){
+          if (blob) trigger(URL.createObjectURL(blob), true);
+          else trigger(cv.toDataURL('image/png'), false);
+          ga('share_click', { method: 'card_save', lang: curLang });
+          toast(L.savedToast);
+        }, 'image/png');
+      } else {
+        trigger(cv.toDataURL('image/png'), false);
+        ga('share_click', { method: 'card_save', lang: curLang });
+        toast(L.savedToast);
+      }
+    } catch(e){ toast(L.saveFail); }
+  });
+}
+function copyText(text){
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return legacyCopy(text); });
+  }
+  return Promise.resolve(legacyCopy(text));
+}
+function legacyCopy(text){
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    var ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  } catch(e){ return false; }
+}
+function shareResult(){
+  if (!result) return;
+  var R = result;
+  var text = tpl(L.shareText, {
+    money: fmtMoney(R.money, curLang),
+    grade: L['grade_' + R.gradeKey].title,
+    title: L.titles[R.gradeKey][R.titleIdx]
+  });
+  var url = location.href.split('#')[0];
+  var coarse = false;
+  try { coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches; } catch(e){}
+  if (coarse && navigator.share) {
+    navigator.share({ title: L.docTitle, text: text, url: url }).then(function(){
+      ga('share_click', { method: 'native', lang: curLang });
+      toast(L.sharedToast);
+    }).catch(function(err){
+      if (err && err.name === 'AbortError') return;
+      copyText(text + '\n' + url).then(function(ok){
+        ga('share_click', { method: 'clipboard', lang: curLang });
+        toast(ok ? L.copiedToast : (L.linkPrefix + url));
+      });
+    });
+    return;
+  }
+  copyText(text + '\n' + url).then(function(ok){
+    ga('share_click', { method: 'clipboard', lang: curLang });
+    toast(ok ? L.copiedToast : (L.linkPrefix + url));
+  });
+}
+
+/* ================= events ================= */
+btnStart.addEventListener('click', startGame);
+btnAgain.addEventListener('click', startGame);
+btnHome.addEventListener('click', goHome);
+btnSave.addEventListener('click', downloadCard);
+btnShare.addEventListener('click', shareResult);
+btnMute.addEventListener('click', function(){
+  muted = !muted;
+  try { localStorage.setItem('sl_muted', muted ? '1' : '0'); } catch(e){}
+  refreshMuteBtn();
+  if (!muted) sfx.click();
+});
+btnWork.addEventListener('pointerdown', function(e){ if (e.pointerType === 'mouse' && e.button !== 0) return; handleWork(); });
+btnWork.addEventListener('click', function(e){ if (e.detail === 0) handleWork(); });
+
+(function(){
+  var actBtns = document.querySelectorAll('.act');
+  for (var i = 0; i < actBtns.length; i++) {
+    (function(btn){
+      var key = btn.getAttribute('data-act');
+      btn.addEventListener('pointerdown', function(e){
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        handleAct(key, btn);
+      });
+      btn.addEventListener('click', function(e){ if (e.detail === 0) handleAct(key, btn); });
+    })(actBtns[i]);
+  }
+})();
+
+(function(){
+  var btns = document.querySelectorAll('.js-lang');
+  for (var i = 0; i < btns.length; i++) btns[i].addEventListener('click', openLangModal);
+  langModal.addEventListener('click', function(e){
+    if (e.target === langModal || (e.target.classList && e.target.classList.contains('lang-mask'))) closeLangModal();
+  });
+  var opts = langModal.querySelectorAll('.lang-opt');
+  for (var j = 0; j < opts.length; j++) {
+    (function(btn){
+      btn.addEventListener('click', function(){
+        applyLanguage(btn.getAttribute('data-lang'), true);
+        closeLangModal();
+      });
+    })(opts[j]);
+  }
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !langModal.hidden) closeLangModal(); });
+})();
+
+/* ================= init ================= */
+try { muted = localStorage.getItem('sl_muted') === '1'; } catch(e){}
+curLang = detectLang();
+applyLanguage(curLang, false);
+resetGame();
+showScreen('start');
+requestAnimationFrame(frame);
+
+/* read-only state hook (debug / verification) */
+window.__lupinState = function(){
+  var now = performance.now();
+  return {
+    screen: screenName, running: running, phase: phase, mode: mode,
+    money: money, trust: trust, combo: combo, maxCombo: maxCombo, caught: caught, dodges: dodges, taps: taps,
+    lang: curLang, remainingMs: running ? Math.max(0, endAt - now) : 0,
+    phaseRemainingMs: running ? Math.max(0, phaseEndAt - now) : 0,
+    grade: result ? result.gradeKey : null, titleIdx: result ? result.titleIdx : null,
+    fired: result ? result.fired : null, hasCard: !!(result && result.cardUrl),
+    cardUrlLen: (result && result.cardUrl) ? result.cardUrl.length : 0
+  };
+};
+
+/* QA-only helpers (enabled with ?qa=1): render a finished round through the real endRound pipeline and skip phases quickly. Not used in normal play. */
+if (/[?&]qa=1(?:&|$)/.test(location.search)) {
+  window.__lupinQaFinish = function(o){
+    o = o || {};
+    money = Math.max(0, +o.money || 0);
+    trust = Math.max(0, Math.min(START_TRUST, o.trust == null ? 3 : +o.trust));
+    caught = Math.max(0, +o.caught || 0);
+    dodges = Math.max(0, +o.dodges || 0);
+    maxCombo = Math.max(0, +o.maxCombo || 0);
+    taps = Math.max(0, +o.taps || 0);
+    running = true;
+    endRound(trust <= 0 || !!o.fired);
+    return { screen: screenName, grade: result.gradeKey, fired: result.fired };
+  };
+  window.__lupinQaSkipPhase = function(){ if (running) phaseEndAt = performance.now() - 1; };
+}
+
+})();
+</script>
+</body>
+</html>
