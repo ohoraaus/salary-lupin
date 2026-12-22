@@ -133,6 +133,14 @@ button{font-family:inherit;}
 }
 .btn-ghost:active{transform:translateY(3px); box-shadow:0 1px 0 rgba(0,0,0,.32);}
 
+/* ---------- @ohoraaus threads ---------- */
+.tb-box{ width:100%; margin-top:2px; padding:12px 12px 13px; border:1.5px dashed rgba(148,163,184,.4); border-radius:16px; background:rgba(255,255,255,.05); text-align:center; }
+.tb-note{ font-size:12px; font-weight:800; color:#cbd5e1; margin:0 0 8px; line-height:1.4; word-break:keep-all; }
+.tb-btn{ display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:42px; max-width:100%; padding:0 15px; border-radius:999px; text-decoration:none; background:linear-gradient(180deg,#ffe08a,#ffb703); color:#3b2300; font-family:var(--font-title); font-size:13.5px; line-height:1.2; box-shadow:0 3px 0 #b45309; }
+.tb-btn:active{ transform:translateY(2px); box-shadow:0 1px 0 #b45309; }
+.tb-btn svg{ width:14px; height:14px; flex:0 0 auto; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+html[lang="ja"] .tb-note, html[lang^="zh"] .tb-note, html[lang="ja"] .tb-btn, html[lang^="zh"] .tb-btn{ font-weight:800; }
+
 /* ---------- START ---------- */
 #screen-start{padding-top:8px;}
 .start-wrap{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:13px; padding:4px 2px 8px; text-align:center;}
@@ -404,6 +412,14 @@ button{font-family:inherit;}
       </ol>
       <p class="trust-rule" data-i18n="trustRule">❤️❤️❤️ 시말서 3장 = 시말서 엔딩!</p>
       <button id="btn-start" type="button" class="btn-primary" data-i18n="startBtn">루팡 시작하기 💸</button>
+      <aside class="tb-box" aria-label="Threads @ohoraaus">
+        <p class="tb-note" data-i18n="tbNote">이 게임 만든 사람 구경하러 가기</p>
+        <a class="tb-btn" href="https://www.threads.com/@ohoraaus" target="_blank" rel="noopener noreferrer" data-place="start">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/></svg>
+          <span data-i18n="tbBtn">@ohoraaus 스레드 구경하기</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </aside>
     </div>
   </section>
 
@@ -499,6 +515,14 @@ button{font-family:inherit;}
         <button id="btn-share" type="button" class="btn-ghost" data-i18n="btnShare">🔗 링크 복사·공유하기</button>
         <button id="btn-again" type="button" class="btn-ghost" data-i18n="btnAgain">🔄 다시 루팡하기</button>
       </div>
+      <aside class="tb-box" aria-label="Threads @ohoraaus">
+        <p class="tb-note" data-i18n="tbNote">이 게임 만든 사람 구경하러 가기</p>
+        <a class="tb-btn" href="https://www.threads.com/@ohoraaus" target="_blank" rel="noopener noreferrer" data-place="result">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/></svg>
+          <span data-i18n="tbBtn">@ohoraaus 스레드 구경하기</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </aside>
     </div>
   </section>
 
@@ -614,7 +638,8 @@ var I18N = {
     cardOfficeTitleL:'오늘의 사내 별명', cardBossL:'👔 팀장님 한마디',
     cardBossSafe:'“흠… 엑셀이네. 다행이다.”', cardBossFired:'“시말서 3장. 내일 회의 때 보자.”',
     cardThanks:'내일도 팀장님 몰래 화이팅! 💸', cardFooter:'💸 월급 루팡 시뮬레이터 · salary-lupin',
-    filePrefix:'월급루팡_결과_', muteOff:'효과음 끄기', muteOn:'효과음 켜기'
+    filePrefix:'월급루팡_결과_', muteOff:'효과음 끄기', muteOn:'효과음 켜기',
+    tbNote:'이 게임 만든 사람 구경하러 가기', tbBtn:'@ohoraaus 스레드 구경하기'
   },
   en: {
     htmlLang:'en', native:'English', short:'EN', docTitle:'💸 Salary Lupin Simulator',
@@ -682,7 +707,8 @@ var I18N = {
     cardOfficeTitleL:'Today’s Office Nickname', cardBossL:'👔 Boss’s Comment',
     cardBossSafe:'“Oh… it’s Excel. Carry on.”', cardBossFired:'“Three warnings. See me tomorrow.”',
     cardThanks:'Slack on, secretly, tomorrow too! 💸', cardFooter:'💸 Salary Lupin Simulator · salary-lupin',
-    filePrefix:'salary_lupin_result_', muteOff:'Mute sound', muteOn:'Unmute sound'
+    filePrefix:'salary_lupin_result_', muteOff:'Mute sound', muteOn:'Unmute sound',
+    tbNote:'Meet the maker of this game', tbBtn:'Visit @ohoraaus on Threads'
   },
   ja: {
     htmlLang:'ja', native:'日本語', short:'JA', docTitle:'💸 給料ルパン シミュレーター',
@@ -750,7 +776,8 @@ var I18N = {
     cardOfficeTitleL:'今日の社内あだ名', cardBossL:'👔 部長のひとこと',
     cardBossSafe:'「ふむ…エクセルか。よかった。」', cardBossFired:'「始末書3枚。明日の会議で話そう。」',
     cardThanks:'明日も部長に隠れて頑張ろう！ 💸', cardFooter:'💸 給料ルパン シミュレーター · salary-lupin',
-    filePrefix:'給料ルパン_結果_', muteOff:'効果音オフ', muteOn:'効果音オン'
+    filePrefix:'給料ルパン_結果_', muteOff:'効果音オフ', muteOn:'効果音オン',
+    tbNote:'このゲームを作った人をのぞいてみる', tbBtn:'@ohoraaus の Threads を見る'
   },
   zh: {
     htmlLang:'zh-Hant', native:'繁體中文', short:'繁中', docTitle:'💸 薪水小偷模擬器',
@@ -818,7 +845,8 @@ var I18N = {
     cardOfficeTitleL:'今日辦公室綽號', cardBossL:'👔 主管的一句話',
     cardBossSafe:'「喔…是 Excel 啊。繼續吧。」', cardBossFired:'「悔過書3張。明天開會見。」',
     cardThanks:'明天也要偷偷加油！ 💸', cardFooter:'💸 薪水小偷模擬器 · salary-lupin',
-    filePrefix:'薪水小偷_結果_', muteOff:'關閉音效', muteOn:'開啟音效'
+    filePrefix:'薪水小偷_結果_', muteOff:'關閉音效', muteOn:'開啟音效',
+    tbNote:'去看看這個遊戲的製作者', tbBtn:'逛逛 @ohoraaus 的 Threads'
   }
 };
 
@@ -2703,6 +2731,16 @@ function renderStage(now, dt){
   ctx.scale(s, s);
   drawScene(now / 1000, dt);
   ctx.restore();
+}
+
+/* @ohoraaus threads click */
+var tbLinks = document.querySelectorAll('.tb-btn');
+for (var tb=0; tb<tbLinks.length; tb++){
+  (function(a){
+    a.addEventListener('click', function(){
+      ga('threads_click', {place: a.getAttribute('data-place') || '', lang: curLang});
+    });
+  })(tbLinks[tb]);
 }
 
 /* ================= init ================= */
